@@ -1,0 +1,794 @@
+# **IDS/IPS Practical Questions – Set 7**
+
+**Questions 31–35 | Simple, exam-oriented answers with commands and steps**
+
+## **Q.31) Integrate Snort with a firewall to block malicious traffic automatically.**
+
+### **Aim**
+
+To integrate Snort with a firewall so that suspicious network traffic can be blocked automatically.
+
+### **Introduction**
+
+Snort is an IDS/IPS tool used to monitor network traffic and detect malicious activities. A firewall controls incoming and outgoing network connections.
+
+By connecting Snort alerts with firewall rules, suspicious IP addresses can be blocked.
+
+### **Step 1: Install Required Tools**
+
+```
+sudo apt update
+sudo apt install snort iptables
+```
+
+### **Step 2: Identify Network Interface**
+
+```
+ip a
+```
+
+Identify your active network interface, such as `eth0`.
+
+### **Step 3: Create a Snort Rule**
+
+```
+sudo nano /etc/snort/rules/local.rules
+```
+
+Add this sample rule:
+
+```
+alert tcp any any -> $HOME_NET 22 (msg:"Suspicious SSH Traffic"; flags:S; sid:1000005; rev:1;)
+```
+
+This rule generates an alert for TCP SYN traffic directed towards SSH port 22.
+
+### **Step 4: Test Snort Configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+### **Step 5: Block an IP Using Firewall**
+
+For demonstration, block a test IP address:
+
+```
+sudo iptables -A INPUT -s 192.168.1.50 -j DROP
+```
+
+This blocks incoming traffic from the specified IP address.
+
+### **Step 6: Verify Firewall Rule**
+
+```
+sudo iptables -L -n
+```
+
+### **Step 7: Remove the Test Rule**
+
+```
+sudo iptables -D INPUT -s 192.168.1.50 -j DROP
+```
+
+### **Working Process**
+
+1. Snort monitors network traffic.
+2. It detects suspicious activity using rules.
+3. Snort generates an alert.
+4. An integration script or automated response system reads the alert.
+5. The response system adds a firewall rule to block the suspicious IP.
+6. The firewall prevents further connections from that IP.
+
+**Important:** The commands above demonstrate Snort detection and firewall blocking separately. They do not automatically connect the two. Automatic blocking requires an additional response mechanism, or a properly configured inline IPS.
+
+### **Result**
+
+Snort detects suspicious traffic, and the firewall can block identified malicious IP addresses to improve network security.
+
+## **Q.32) Write a case study on a real-world cyber attack that could have been prevented by a properly tuned IDS/IPS.**
+
+### **Aim**
+
+To understand how a properly configured IDS/IPS can help detect and prevent cyberattacks.
+
+### **Introduction**
+
+An IDS monitors network traffic and generates alerts when suspicious activities are detected. An IPS can take action to block malicious traffic.
+
+### **Case Study: WannaCry Ransomware Attack (2017)**
+
+[Wannacry, 1,7 milioni di computer a rischio virus 2 anni dopo - Wired | Wired Italia](https://images.openai.com/static-rsc-4/dc2PE0L4xbjCqDxRsz_3KgXxcw_Nv2FYSaSkbcCNat53BiLJSyi6Jb5y_EI36J6QhH1TlRzXxdSBZJgLdt7CBtcGgAXeDDH9VWiZKr136CK9WRxuom1-d7K_3sEm00gFSJh81afXqPOSD28xW6H68jW-e8G8AG9Vi-JnQHaLtE4?purpose=inline)
+
+[wired.it](https://www.wired.it/internet/web/2019/05/13/wannacry-download-virus/?utm_source=chatgpt.com)
+
+### **1. Background**
+
+WannaCry was a ransomware attack that affected computers running vulnerable versions of Microsoft Windows.
+
+It spread across networks by exploiting a Windows vulnerability associated with SMB file sharing.
+
+### **2. Attack Method**
+
+- The attacker exploited vulnerable Windows systems.
+- The ransomware spread to other connected computers.
+- It encrypted files and displayed a ransom message.
+- Users were unable to access their important data.
+
+### **3. Role of IDS**
+
+A properly configured IDS could help identify:
+
+- Unusual SMB network traffic.
+- Suspicious connection attempts.
+- Unexpected scanning activity.
+- Communication patterns associated with malware.
+
+It could generate alerts for the security team.
+
+### **4. Role of IPS**
+
+A properly configured IPS could:
+
+- Block suspicious SMB traffic.
+- Prevent malicious network connections.
+- Restrict communication with suspicious systems.
+- Help limit malware spreading across the network.
+
+### **5. Preventive Measures**
+
+1. Install the latest security patches.
+2. Disable unnecessary SMB services.
+3. Monitor network traffic using IDS.
+4. Configure IPS to block suspicious traffic.
+5. Use updated antivirus software.
+6. Maintain regular backups.
+
+### **6. Result**
+
+A properly tuned IDS/IPS, combined with security patches and other preventive measures, could have helped detect the suspicious activity and reduce the spread and impact of WannaCry.
+
+**Conclusion:** IDS/IPS plays an important role in detecting suspicious network behaviour and preventing the spread of malware.
+
+## **Q.33) What is the purpose of the snort.conf file?**
+
+### **Aim**
+
+To understand the purpose and configuration of the `snort.conf` file.
+
+### **Introduction**
+
+The `snort.conf` file is the main configuration file of Snort. It controls how Snort monitors network traffic, loads rules and generates alerts.
+
+It is usually located at:
+
+```
+/etc/snort/snort.conf
+```
+
+### **Main Purposes**
+
+1. **Network Configuration:** Defines the local network using `HOME_NET`.
+2. **Rule Management:** Loads Snort detection rules.
+3. **Preprocessor Configuration:** Enables traffic analysis features.
+4. **Logging Configuration:** Defines how alerts and logs are generated.
+5. **Detection Configuration:** Controls how Snort detects suspicious traffic.
+
+### **Step 1: Open Configuration File**
+
+```
+sudo nano /etc/snort/snort.conf
+```
+
+### **Step 2: Configure HOME_NET**
+
+Find the following line:
+
+```
+ipvar HOME_NET any
+```
+
+Change it to your local network range, for example:
+
+```
+ipvar HOME_NET 192.168.1.0/24
+```
+
+### **Step 3: Configure External Network**
+
+```
+ipvar EXTERNAL_NET !$HOME_NET
+```
+
+### **Step 4: Check Rule Configuration**
+
+Find the local rules section and ensure it loads:
+
+```
+include $RULE_PATH/local.rules
+```
+
+### **Step 5: Test Configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+### **Step 6: Run Snort**
+
+```
+sudo snort -A console -q -c /etc/snort/snort.conf -i eth0
+```
+
+Replace `eth0` with your actual network interface.
+
+### **Result**
+
+The `snort.conf` file was configured to define network settings, load detection rules and control Snort's monitoring and alert generation.
+
+## **Q.34) Write a report on Heuristic Analysis and how it helps detect Zero-Day Threats.**
+
+### **Aim**
+
+To understand heuristic analysis and its role in detecting unknown security threats.
+
+### **Introduction**
+
+**Heuristic analysis** is a security technique that identifies suspicious activities by examining behaviour and characteristics instead of depending only on known malware signatures.
+
+A **Zero-Day Attack** is an attack that exploits a vulnerability before a security patch or effective detection method is available.
+
+### **Working of Heuristic Analysis**
+
+1. **Behaviour Monitoring:** Monitors the behaviour of files and programs.
+2. **Pattern Analysis:** Examines suspicious activities and unusual patterns.
+3. **Rule Checking:** Compares behaviour with suspicious activity rules.
+4. **Threat Identification:** Identifies potentially harmful activities.
+5. **Alert Generation:** Generates an alert when suspicious behaviour is found.
+6. **Response:** Security software may quarantine or block the suspicious activity.
+
+### **Example**
+
+Suppose an unknown program starts modifying hundreds of files and attempts to disable security software.
+
+Even if its signature is not available, heuristic analysis can identify its suspicious behaviour and generate an alert.
+
+### **How It Detects Zero-Day Threats**
+
+- Detects unknown malware behaviour.
+- Identifies unusual system activities.
+- Does not depend only on known signatures.
+- Helps identify suspicious programs.
+- Supports early threat detection.
+
+### **Advantages**
+
+1. Detects previously unknown threats.
+2. Provides behaviour-based detection.
+3. Improves security monitoring.
+4. Helps identify suspicious programs.
+
+### **Limitations**
+
+1. May generate false positives.
+2. Requires proper configuration.
+3. Cannot detect every unknown attack.
+4. Advanced malware may avoid suspicious behaviour.
+
+### **Result**
+
+Heuristic analysis helps detect zero-day threats by identifying unusual behaviour and suspicious activities, even when known malware signatures are unavailable.
+
+## **Q.35) Install Snort Tool.**
+
+### **Aim**
+
+To install Snort IDS on a Linux machine and verify its installation.
+
+### **Introduction**
+
+Snort is an open-source Network Intrusion Detection and Prevention System. It monitors network traffic and detects suspicious activities using predefined rules.
+
+### **Step 1: Update Linux System**
+
+```
+sudo apt update
+sudo apt upgrade -y
+```
+
+### **Step 2: Install Snort**
+
+```
+sudo apt install snort -y
+```
+
+During installation, enter your local network range if the installer asks for it.
+
+Example:
+
+```
+192.168.1.0/24
+```
+
+### **Step 3: Verify Installation**
+
+```
+snort -V
+```
+
+This displays the installed Snort version.
+
+### **Step 4: Check Configuration File**
+
+```
+ls /etc/snort/
+```
+
+The configuration file is generally:
+
+```
+/etc/snort/snort.conf
+```
+
+### **Step 5: Check Network Interface**
+
+```
+ip a
+```
+
+Identify your active network interface, such as `eth0`.
+
+### **Step 6: Test Snort Configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+Expected output:
+
+```
+Snort successfully validated the configuration!
+```
+
+*The exact output may differ depending on your Snort version.*
+
+### **Step 7: Run Snort**
+
+```
+sudo snort -A console -q -c /etc/snort/snort.conf -i eth0
+```
+
+Replace `eth0` with your actual interface.
+
+### **Step 8: Stop Snort**
+
+Press:
+
+```
+Ctrl + C
+```
+
+### **Result**
+
+Snort was installed successfully on the Linux system, its version was verified, and its configuration was tested.
+
+
+
+Completed
+
+**Set 7: Q.31–Q.35**
+
+
+
+**Progress: 35/50 questions completed.**
+
+Say **Next** for Set 8 (Q.36–Q.40).
+# **IDS/IPS Practical Questions – Set 8**
+
+**Questions 36–40 | Simple, exam-oriented answers with commands and steps**
+
+## **Q.36) Make a detailed report on Stateful Inspection and Deep Packet Inspection in detecting sophisticated threats.**
+
+### **Aim**
+
+To understand how Stateful Inspection and Deep Packet Inspection help detect sophisticated network threats.
+
+### **Introduction**
+
+Stateful Inspection and Deep Packet Inspection (DPI) are network security techniques used by firewalls and security systems to monitor and identify suspicious network traffic.
+
+### **1. Stateful Inspection**
+
+Stateful Inspection monitors active network connections and keeps track of their connection states.
+
+**Working:**
+
+1. Monitors incoming and outgoing packets.
+2. Maintains a connection table.
+3. Checks whether packets belong to an existing connection.
+4. Identifies unexpected or suspicious connections.
+5. Allows or blocks traffic according to security rules.
+
+**Example:** If a user opens a website, the firewall remembers the connection and allows valid response packets belonging to that session.
+
+### **2. Deep Packet Inspection (DPI)**
+
+DPI examines packet contents along with packet headers to identify suspicious or malicious traffic.
+
+**Working:**
+
+1. Captures network packets.
+2. Examines packet headers and payloads.
+3. Compares traffic with security rules and signatures.
+4. Identifies suspicious patterns or malicious content.
+5. Generates alerts or blocks traffic if configured as an IPS.
+
+**Example:** DPI may identify a known malicious payload inside network traffic.
+
+### **Difference Between Stateful Inspection and DPI**
+
+| Stateful Inspection                   | Deep Packet Inspection                     |
+| ------------------------------------- | ------------------------------------------ |
+| Tracks connection states.             | Examines packet contents.                  |
+| Mainly checks connection information. | Checks headers and payloads.               |
+| Identifies invalid connections.       | Identifies malicious content and patterns. |
+| Uses connection tables.               | Uses signatures and inspection rules.      |
+
+### **Role in Detecting Sophisticated Threats**
+
+- Detects suspicious network connections.
+- Identifies malicious payloads.
+- Helps detect unauthorized communication.
+- Supports malware and attack detection.
+- Improves network security.
+
+### **Result**
+
+Stateful Inspection tracks network connections, while DPI examines packet contents. Both techniques help security systems detect suspicious and sophisticated threats.
+
+## **Q.37) Review Logs and Alerts using Snort tool.**
+
+### **Aim**
+
+To review and analyze Snort logs and alerts on a Linux system.
+
+### **Introduction**
+
+Snort is an IDS/IPS tool that monitors network traffic and generates alerts when suspicious activity matches its rules.
+
+### **Step 1: Check Snort Log Directory**
+
+```
+sudo ls -l /var/log/snort/
+```
+
+### **Step 2: Display Alert Logs**
+
+```
+sudo cat /var/log/snort/alert
+```
+
+### **Step 3: Display Recent Alerts**
+
+```
+sudo tail -n 10 /var/log/snort/alert
+```
+
+### **Step 4: Monitor Alerts in Real Time**
+
+```
+sudo tail -f /var/log/snort/alert
+```
+
+### **Step 5: Search for Specific Alerts**
+
+```
+sudo grep -i "ICMP" /var/log/snort/alert
+```
+
+### **Step 6: Check Snort Rules**
+
+```
+sudo cat /etc/snort/rules/local.rules
+```
+
+### **Step 7: Analyze Alert Information**
+
+While reviewing an alert, check:
+
+1. **Timestamp:** When the activity occurred.
+2. **Source IP:** Where the traffic originated.
+3. **Destination IP:** Which system received the traffic.
+4. **Protocol:** TCP, UDP or ICMP.
+5. **Alert Message:** Why Snort generated the alert.
+6. **Rule ID:** Which rule detected the activity.
+
+### **Example Alert**
+
+```
+[**] [1:1000001:1] ICMP Traffic Detected [**]
+[Priority: 0]
+```
+
+This is an illustrative alert showing that ICMP traffic matched a Snort rule.
+
+### **Step 8: Take Action**
+
+- Investigate suspicious IP addresses.
+- Check related system logs.
+- Verify whether the activity is legitimate.
+- Block malicious traffic if required.
+- Update rules when necessary.
+
+### **Result**
+
+Snort logs and alerts were reviewed using Linux commands. The alert information helps identify and investigate suspicious network activities.
+
+## **Q.38) Write a report on implications of SSL/TLS encrypted traffic on IDS/IPS systems and how to perform inspection.**
+
+### **Aim**
+
+To understand how SSL/TLS encryption affects IDS/IPS monitoring and how encrypted traffic can be inspected.
+
+### **Introduction**
+
+SSL/TLS is a security protocol used to encrypt communication between clients and servers.
+
+It protects sensitive information such as passwords, banking details and personal data.
+
+However, encryption creates challenges for IDS/IPS because they cannot directly read encrypted packet contents.
+
+### **Implications of Encrypted Traffic**
+
+1. **Limited Visibility:** IDS cannot directly read encrypted payloads.
+2. **Hidden Attacks:** Malware and malicious activities may be hidden inside encrypted traffic.
+3. **Reduced Detection:** Signature-based detection becomes difficult.
+4. **Privacy Protection:** Encryption protects sensitive user information.
+5. **Inspection Challenges:** Security systems require additional techniques to inspect encrypted traffic.
+
+### **Methods to Inspect Encrypted Traffic**
+
+**1. SSL/TLS Inspection**
+
+A security gateway decrypts traffic, inspects it and then encrypts it again before forwarding it.
+
+**2. Metadata Analysis**
+
+IDS monitors information such as:
+
+- Source and destination IP addresses.
+- Port numbers.
+- Connection duration.
+- TLS handshake information.
+- Certificate details.
+
+**3. Endpoint Monitoring**
+
+Security tools installed on endpoints monitor suspicious activities occurring on computers.
+
+**4. Network Behaviour Analysis**
+
+IDS identifies unusual communication patterns and suspicious network behaviour.
+
+### **Step-by-Step Example**
+
+1. A user accesses an HTTPS website.
+2. Network traffic is encrypted using TLS.
+3. IDS monitors the connection metadata.
+4. A security gateway may decrypt traffic if authorized inspection is configured.
+5. The security system checks the traffic for suspicious content.
+6. If malicious activity is identified, it generates an alert or blocks the traffic.
+
+### **Advantages**
+
+- Protects sensitive information.
+- Helps identify suspicious encrypted connections.
+- Improves network security.
+- Supports malware detection.
+
+### **Limitations**
+
+- Decryption requires additional resources.
+- May affect network performance.
+- Can create privacy concerns.
+- Some applications use certificate pinning, which can prevent interception.
+
+### **Result**
+
+SSL/TLS encryption protects network communication but limits IDS/IPS visibility. Metadata analysis, endpoint monitoring and authorized TLS inspection help improve threat detection.
+
+## **Q.39) Set the HOME_NET variable to your local network IP range.**
+
+### **Aim**
+
+To configure the `HOME_NET` variable in Snort according to the local network IP range.
+
+### **Introduction**
+
+`HOME_NET` is a variable in Snort that defines the protected internal network.
+
+It helps Snort identify traffic coming from or going to the organization's internal network.
+
+### **Step 1: Find Local IP Address**
+
+```
+ip a
+```
+
+Example output:
+
+```
+inet 192.168.1.10/24
+```
+
+The local network range in this example is:
+
+```
+192.168.1.0/24
+```
+
+### **Step 2: Open Snort Configuration File**
+
+```
+sudo nano /etc/snort/snort.conf
+```
+
+### **Step 3: Find HOME_NET Variable**
+
+Search for:
+
+```
+ipvar HOME_NET any
+```
+
+### **Step 4: Set Local Network Range**
+
+Change it to:
+
+```
+ipvar HOME_NET 192.168.1.0/24
+```
+
+Here:
+
+- `192.168.1.0` represents the network address.
+- `/24` represents the subnet prefix.
+
+### **Step 5: Configure EXTERNAL_NET**
+
+```
+ipvar EXTERNAL_NET !$HOME_NET
+```
+
+This defines external networks as networks outside `HOME_NET`.
+
+### **Step 6: Save Configuration**
+
+Press:
+
+```
+Ctrl + O
+Enter
+Ctrl + X
+```
+
+### **Step 7: Test Configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+Expected result: Snort validates the configuration successfully.
+
+### **Step 8: Run Snort**
+
+```
+sudo snort -A console -q -c /etc/snort/snort.conf -i eth0
+```
+
+Replace `eth0` with your actual network interface.
+
+### **Result**
+
+The `HOME_NET` variable was configured with the local network IP range, allowing Snort to identify and monitor the protected network.
+
+## **Q.40) Write a report on System Log Analysis Techniques and how they contribute to Host-Based Intrusion Detection.**
+
+### **Aim**
+
+To understand system log analysis techniques and their role in Host-Based Intrusion Detection Systems (HIDS).
+
+### **Introduction**
+
+System logs are records of activities performed on a computer system.
+
+They contain information about login attempts, application activities, system errors and security events.
+
+A Host-Based Intrusion Detection System (HIDS) monitors activities on an individual computer to identify suspicious behaviour.
+
+### **System Log Analysis Techniques**
+
+**1. Log Collection**
+
+Collect logs from operating systems, applications and security tools.
+
+Example:
+
+```
+sudo journalctl
+```
+
+**2. Log Filtering**
+
+Filter logs to identify important security events.
+
+```
+sudo journalctl -p warning
+```
+
+**3. Failed Login Analysis**
+
+Check failed login attempts.
+
+```
+sudo grep "Failed password" /var/log/auth.log
+```
+
+**4. Real-Time Monitoring**
+
+Monitor new log entries continuously.
+
+```
+sudo tail -f /var/log/auth.log
+```
+
+**5. Event Correlation**
+
+Connect related events to identify suspicious activities.
+
+Example: Multiple failed login attempts followed by a successful login may indicate a possible brute-force attack.
+
+**6. File Integrity Monitoring**
+
+Monitor important files for unauthorized modifications.
+
+Tools such as AIDE and OSSEC can help identify changes.
+
+### **How Log Analysis Helps HIDS**
+
+1. Detects unauthorized login attempts.
+2. Identifies suspicious user activities.
+3. Detects unexpected system changes.
+4. Monitors file modifications.
+5. Helps identify malware activities.
+6. Generates alerts for security incidents.
+
+### **Example**
+
+Suppose an attacker tries to access a Linux system using multiple passwords.
+
+The system records repeated failed login attempts in the authentication log. HIDS analyzes these entries and generates an alert for the administrator.
+
+### **Advantages**
+
+- Improves system security.
+- Detects suspicious activities.
+- Helps investigate security incidents.
+- Provides records for forensic analysis.
+- Supports early threat detection.
+
+### **Result**
+
+System log analysis helps HIDS detect suspicious activities by monitoring login attempts, system events, file changes and unauthorized access.
+
+
+
+Completed
+
+**Set 8: Q.36–Q.40**
+
+
+
+**Progress: 40/50 questions completed.**
+
+Say **Next** for the final Set 9 (Q.41–Q.45).
