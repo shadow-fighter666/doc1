@@ -1,0 +1,810 @@
+# **IDS/IPS Practical Questions – Set 9**
+
+**Questions 41–45 | Simple, exam-oriented answers**
+
+## **Q.41) Write a report on end-to-end working of a Machine-Learning-Based Intrusion Detection System.**
+
+### **Aim**
+
+To understand the complete working of a Machine-Learning-Based Intrusion Detection System (ML-IDS).
+
+### **Introduction**
+
+A Machine-Learning-Based IDS uses machine learning algorithms to identify suspicious network activities and cyberattacks.
+
+Unlike traditional IDS, it can learn patterns from data and identify previously unknown threats.
+
+### **Working Process**
+
+**Step 1: Data Collection**
+
+The system collects network traffic, packet information and system logs.
+
+**Step 2: Data Preprocessing**
+
+It removes unnecessary information, handles missing values and prepares data for analysis.
+
+**Step 3: Feature Extraction**
+
+Important features are extracted, such as:
+
+- Source and destination IP.
+- Port numbers.
+- Protocol type.
+- Packet size.
+- Connection duration.
+
+**Step 4: Model Training**
+
+The machine learning model is trained using normal and malicious network traffic.
+
+**Step 5: Traffic Analysis**
+
+The trained model examines incoming network traffic and identifies suspicious patterns.
+
+**Step 6: Threat Detection**
+
+The model classifies network activities as normal or suspicious.
+
+**Step 7: Alert Generation**
+
+If malicious activity is detected, the system generates an alert.
+
+**Step 8: Response**
+
+The security team investigates the alert and takes necessary action, such as blocking suspicious traffic.
+
+### **Example**
+
+If a computer suddenly sends thousands of unusual connection requests, the ML-IDS may identify this behaviour as a possible attack and generate an alert.
+
+### **Advantages**
+
+1. Detects unusual network behaviour.
+2. Helps identify unknown threats.
+3. Reduces manual monitoring.
+4. Improves threat detection.
+5. Supports real-time security monitoring.
+
+### **Result**
+
+A Machine-Learning-Based IDS collects and analyzes network data, learns normal behaviour and detects suspicious activities.
+
+## **Q.42) Write a case study of an intrusion attack and how IDS/IPS helped detect or prevent it.**
+
+### **Aim**
+
+To understand how IDS/IPS detects and prevents network intrusion attacks.
+
+### **Introduction**
+
+An intrusion attack is an attempt to gain unauthorized access to a computer system or network.
+
+IDS detects suspicious activities, while IPS can automatically block malicious traffic.
+
+### **Case Study: SQL Injection Attack**
+
+[Manual Security Testing - How To Run It & Best Practices](https://images.openai.com/static-rsc-4/Z1XwS45g7lvlnttdESGvw8BUhOHSjGhkcmU2r_np-yYJQenxQhH_e1auPZJ3Y9V3jt9zAO2msVm7i1m_XT7gF0v7yQQ9brAK5dZEy8pLzgB1s6rt6hye_qP3RAsjfLPizrrB5akoDGA9IdU62XBXrJohDA-5W0LxGAv9mCPHRsQ?purpose=inline)
+
+[globalapptesting.com](https://www.globalapptesting.com/blog/manual-security-testing?utm_source=chatgpt.com)
+
+### **1. Background**
+
+An organization operates a website that stores customer information in a database.
+
+The website contains an SQL injection vulnerability.
+
+### **2. Attack Method**
+
+An attacker sends specially crafted input through a website form to manipulate database queries.
+
+The attacker attempts to access information without authorization.
+
+### **3. Role of IDS**
+
+The IDS monitors website and network traffic.
+
+It identifies:
+
+- Suspicious SQL query patterns.
+- Unusual database requests.
+- Repeated suspicious inputs.
+- Unexpected access attempts.
+
+It generates an alert for the security team.
+
+### **4. Role of IPS**
+
+The IPS can:
+
+- Block malicious requests.
+- Prevent suspicious connections.
+- Stop repeated attack attempts.
+- Restrict unauthorized network traffic.
+
+### **5. Investigation**
+
+The security team checks:
+
+- Source IP address.
+- Web server logs.
+- Database logs.
+- IDS/IPS alerts.
+- Suspicious user requests.
+
+### **6. Prevention Measures**
+
+1. Use parameterized SQL queries.
+2. Validate user input.
+3. Install security updates.
+4. Configure IDS/IPS rules.
+5. Use a Web Application Firewall (WAF).
+6. Monitor database activities.
+
+### **Result**
+
+IDS/IPS can help detect and block suspicious SQL injection attempts, reducing the risk of unauthorized database access.
+
+## **Q.43) Make a report on the future trends in IDS/IPS with emphasis on AI and Automation.**
+
+### **Aim**
+
+To understand future developments in IDS/IPS with special focus on Artificial Intelligence and Automation.
+
+### **Introduction**
+
+IDS/IPS technologies are continuously improving to detect modern cyber threats.
+
+Artificial Intelligence (AI) and automation help security systems identify threats faster and respond automatically.
+
+### **Future Trends**
+
+**1. Artificial Intelligence**
+
+AI helps identify suspicious network activities and detect complex attacks.
+
+**2. Machine Learning**
+
+Machine learning analyzes network traffic and learns patterns to identify unknown threats.
+
+**3. Automated Threat Response**
+
+Security systems can automatically block suspicious IP addresses and isolate infected devices.
+
+**4. Cloud-Based IDS/IPS**
+
+Cloud security solutions monitor traffic and protect cloud-based applications and services.
+
+**5. Behaviour-Based Detection**
+
+Future systems will identify threats by monitoring unusual user and network behaviour.
+
+**6. Zero-Day Attack Detection**
+
+AI-based systems can help detect unknown attacks without depending only on known signatures.
+
+**7. Integration with SIEM**
+
+IDS/IPS will work with SIEM platforms to collect logs, correlate events and generate security alerts.
+
+### **Advantages**
+
+- Faster threat detection.
+- Automated incident response.
+- Improved security monitoring.
+- Reduced manual work.
+- Better detection of unknown threats.
+
+### **Challenges**
+
+- High implementation cost.
+- Need for quality training data.
+- False positives.
+- Complex system management.
+- Risk of attackers bypassing detection models.
+
+### **Result**
+
+AI and automation will make IDS/IPS systems more intelligent, faster and effective in detecting and responding to modern cyber threats.
+
+## **Q.44) Make a report on how Machine Learning improves detection accuracy in IDS/IPS.**
+
+### **Aim**
+
+To understand how Machine Learning improves threat detection accuracy in IDS/IPS.
+
+### **Introduction**
+
+Machine Learning (ML) is a branch of Artificial Intelligence that allows computers to learn from data and identify patterns.
+
+In IDS/IPS, ML helps detect suspicious network activities and cyberattacks.
+
+### **How Machine Learning Improves Detection Accuracy**
+
+**1. Pattern Recognition**
+
+ML identifies patterns in normal and malicious network traffic.
+
+**2. Anomaly Detection**
+
+It identifies unusual activities that differ from normal network behaviour.
+
+**3. Unknown Threat Detection**
+
+It can identify suspicious activities even when their signatures are not available.
+
+**4. Reduced False Positives**
+
+Properly trained models can reduce incorrect security alerts.
+
+**5. Real-Time Analysis**
+
+ML models can analyze network traffic quickly and identify suspicious activities.
+
+**6. Continuous Learning**
+
+Models can be retrained using new network data to improve detection performance.
+
+### **Common Machine Learning Algorithms**
+
+1. **Decision Tree:** Classifies network traffic using decision rules.
+2. **Random Forest:** Uses multiple decision trees to improve classification.
+3. **Support Vector Machine (SVM):** Separates normal and malicious traffic.
+4. **K-Means:** Groups similar network activities.
+5. **Neural Networks:** Learn complex patterns from network data.
+
+### **Example**
+
+Suppose an organization normally receives a small number of connections per minute.
+
+Suddenly, one system starts generating thousands of unusual connection requests.
+
+An ML-based IDS can identify this abnormal behaviour and generate an alert.
+
+### **Advantages**
+
+- Improves detection accuracy.
+- Identifies unusual activities.
+- Helps detect unknown attacks.
+- Reduces manual monitoring.
+- Supports faster security responses.
+
+### **Result**
+
+Machine Learning improves IDS/IPS detection by identifying suspicious patterns, detecting anomalies and helping security teams respond to threats more effectively.
+
+## **Q.45) Make a report on ML-Based Intrusion Detection Model.**
+
+### **Aim**
+
+To understand the structure and working of a Machine-Learning-Based Intrusion Detection Model.
+
+### **Introduction**
+
+An ML-based Intrusion Detection Model uses machine learning algorithms to analyze network traffic and identify malicious activities.
+
+It classifies network activities into normal and suspicious categories.
+
+### **Main Components**
+
+**1. Dataset**
+
+Contains network traffic information, including normal and attack-related data.
+
+**2. Data Preprocessing**
+
+Cleans and prepares the collected data for analysis.
+
+**3. Feature Extraction**
+
+Selects important information such as IP addresses, ports, protocols and packet sizes.
+
+**4. Model Training**
+
+Trains the machine learning algorithm using available datasets.
+
+**5. Classification**
+
+Classifies network traffic as normal or malicious.
+
+**6. Alert Generation**
+
+Generates alerts when suspicious traffic is detected.
+
+### **Working Process**
+
+1. Collect network traffic.
+2. Prepare and clean the dataset.
+3. Extract important features.
+4. Train the ML model.
+5. Test the model using new data.
+6. Analyze incoming network traffic.
+7. Identify suspicious activities.
+8. Generate alerts for detected threats.
+
+### **Common Algorithms**
+
+| Algorithm      | Purpose                                       |
+| -------------- | --------------------------------------------- |
+| Decision Tree  | Classifies network traffic.                   |
+| Random Forest  | Improves classification using multiple trees. |
+| SVM            | Separates normal and malicious traffic.       |
+| K-Means        | Groups similar network activities.            |
+| Neural Network | Detects complex patterns.                     |
+
+### **Advantages**
+
+- Detects unknown threats.
+- Identifies unusual network behaviour.
+- Improves detection accuracy.
+- Reduces manual monitoring.
+- Supports automated security systems.
+
+### **Limitations**
+
+- Requires quality training data.
+- May generate false alerts.
+- Requires regular model updates.
+- Can require high computing resources.
+
+### **Result**
+
+An ML-based intrusion detection model analyzes network traffic using machine learning algorithms and identifies suspicious activities to improve network security.
+
+
+
+Completed
+
+**Set 9: Q.41–Q.45**
+
+
+
+**Progress: 45/50 questions completed.**
+
+Say **Next** for the final five questions (Q.46–Q.50).
+
+# **IDS/IPS Practical Questions – Set 10**
+
+**Final Set: Questions 46–50 | Simple, exam-oriented answers with commands and examples**
+
+## **Q.46) Explain the role of training data in Anomaly-Based IDS.**
+
+### **Aim**
+
+To understand the importance of training data in Anomaly-Based Intrusion Detection Systems.
+
+### **Introduction**
+
+Anomaly-Based IDS detects suspicious activities by comparing current network behaviour with normal behaviour.
+
+Training data helps the IDS learn what normal network activity looks like.
+
+### **Role of Training Data**
+
+**1. Learning Normal Behaviour**
+
+The IDS studies normal network traffic to understand regular activities.
+
+**2. Identifying Patterns**
+
+It learns patterns such as packet size, connection duration and traffic frequency.
+
+**3. Detecting Anomalies**
+
+It compares new traffic with learned patterns and identifies unusual activities.
+
+**4. Reducing False Positives**
+
+Good training data helps reduce incorrect alerts.
+
+**5. Improving Detection Accuracy**
+
+Updated and balanced training data improves the detection of suspicious activities.
+
+### **Working Process**
+
+1. Collect network traffic data.
+2. Prepare and clean the dataset.
+3. Train the anomaly detection model.
+4. Monitor live network traffic.
+5. Compare new traffic with learned behaviour.
+6. Generate alerts for unusual activities.
+
+### **Example**
+
+Suppose a computer normally sends 100 network requests per hour. Suddenly, it sends 5,000 requests.
+
+The IDS identifies this unusual activity as a possible attack and generates an alert.
+
+### **Advantages**
+
+- Helps identify unknown attacks.
+- Learns normal network behaviour.
+- Improves detection accuracy.
+- Reduces manual monitoring.
+
+### **Result**
+
+Training data helps Anomaly-Based IDS learn normal network behaviour and detect unusual activities that may indicate cyberattacks.
+
+## **Q.47) Perform File Integrity Monitoring (FIM).**
+
+### **Aim**
+
+To monitor important files and detect unauthorized modifications using File Integrity Monitoring.
+
+### **Introduction**
+
+File Integrity Monitoring (FIM) is a security technique used to detect changes in important files.
+
+It uses hash values to identify whether a file has been modified.
+
+A hash value is a unique fixed-length output generated from file contents.
+
+### **Step 1: Create a Test File**
+
+```
+echo "This is a secure file" > test.txt
+```
+
+### **Step 2: Generate Original Hash**
+
+```
+sha256sum test.txt
+```
+
+Example output:
+
+```
+a1b2c3... test.txt
+```
+
+*The hash shown here is illustrative.*
+
+### **Step 3: Save Original Hash**
+
+```
+sha256sum test.txt > original_hash.txt
+```
+
+### **Step 4: Modify the File**
+
+```
+echo "Unauthorized modification" >> test.txt
+```
+
+### **Step 5: Generate New Hash**
+
+```
+sha256sum test.txt
+```
+
+### **Step 6: Compare Hash Values**
+
+```
+sha256sum -c original_hash.txt
+```
+
+Expected output:
+
+```
+test.txt: FAILED
+```
+
+This indicates that the file contents have changed.
+
+### **Step 7: Check Differences**
+
+```
+diff <(cat original_hash.txt) <(sha256sum test.txt)
+```
+
+### **Step 8: Restore Original File**
+
+```
+echo "This is a secure file" > test.txt
+```
+
+### **Applications of FIM**
+
+- Monitoring system files.
+- Detecting unauthorized changes.
+- Protecting configuration files.
+- Monitoring important application files.
+- Supporting security investigations.
+
+### **Result**
+
+File Integrity Monitoring was performed using SHA-256 hashes. A change in the file was detected because its hash value changed.
+
+## **Q.48) Perform Port Scanning using Nmap and Snort.**
+
+### **Aim**
+
+To perform port scanning using Nmap and monitor the scanning activity using Snort IDS.
+
+### **Introduction**
+
+Nmap is a network scanning tool used to identify open ports and services.
+
+Snort is an IDS/IPS tool used to monitor network traffic and detect suspicious activities such as port scanning.
+
+### **Step 1: Install Nmap**
+
+```
+sudo apt update
+sudo apt install nmap -y
+```
+
+### **Step 2: Verify Nmap Installation**
+
+```
+nmap --version
+```
+
+### **Step 3: Identify Network Interface**
+
+```
+ip a
+```
+
+Identify your active interface, such as `eth0`.
+
+### **Step 4: Configure Snort Rule**
+
+Open the local rules file:
+
+```
+sudo nano /etc/snort/rules/local.rules
+```
+
+Add this sample rule:
+
+```
+alert tcp any any -> $HOME_NET any (msg:"Possible Port Scan Detected"; flags:S; threshold:type both, track by_src, count 10, seconds 5; sid:1000048; rev:1;)
+```
+
+This rule generates an alert when it observes repeated TCP SYN packets from the same source within the configured threshold.
+
+### **Step 5: Test Snort Configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+### **Step 6: Start Snort Monitoring**
+
+```
+sudo snort -A console -q -c /etc/snort/snort.conf -i eth0
+```
+
+### **Step 7: Perform Nmap Scan**
+
+From another authorized lab machine, scan your test system:
+
+```
+nmap -sS 192.168.1.10
+```
+
+Replace the IP address with your own authorized lab target.
+
+### **Step 8: Check Snort Alerts**
+
+```
+sudo tail -f /var/log/snort/alert
+```
+
+### **Expected Result**
+
+Snort may generate an alert if the scan traffic matches the configured rule.
+
+### **Applications**
+
+- Detecting port scanning.
+- Identifying open ports.
+- Monitoring network activities.
+- Identifying suspicious connection attempts.
+
+### **Result**
+
+Nmap was used to scan an authorized test system, while Snort monitored the network and generated alerts for matching suspicious traffic.
+
+## **Q.49) Perform Log Collection and Correlation.**
+
+### **Aim**
+
+To understand how logs are collected from different sources and correlated to identify security threats.
+
+### **Introduction**
+
+Log collection is the process of gathering event records from different devices.
+
+Log correlation connects related events to identify suspicious activities. SIEM systems use both techniques for centralized security monitoring.
+
+### **Step 1: Collect System Logs**
+
+On Linux, view system logs:
+
+```
+sudo journalctl
+```
+
+### **Step 2: Collect Authentication Logs**
+
+```
+sudo cat /var/log/auth.log
+```
+
+### **Step 3: Collect Firewall Logs**
+
+For systems using UFW:
+
+```
+sudo journalctl -k | grep UFW
+```
+
+### **Step 4: Collect Snort Alerts**
+
+```
+sudo cat /var/log/snort/alert
+```
+
+### **Step 5: Filter Important Events**
+
+Search for failed login attempts:
+
+```
+sudo grep "Failed password" /var/log/auth.log
+```
+
+### **Step 6: Perform Log Correlation**
+
+Compare events from different sources using:
+
+- Source IP address.
+- Timestamp.
+- Destination IP.
+- Event type.
+- User account.
+
+### **Example**
+
+Suppose the following events occur:
+
+| Log Source         | Event                        |
+| ------------------ | ---------------------------- |
+| Firewall           | Repeated connection attempts |
+| Authentication Log | Multiple failed logins       |
+| Snort IDS          | Suspicious network activity  |
+
+By connecting these events, SIEM can identify a possible brute-force attack.
+
+### **Step 7: Generate Alert**
+
+When related suspicious events are identified, SIEM generates an alert for the security team.
+
+### **Step 8: Take Action**
+
+- Investigate the source IP.
+- Verify suspicious login attempts.
+- Block malicious traffic if required.
+- Preserve logs for investigation.
+- Update security rules.
+
+### **Benefits**
+
+- Centralized log monitoring.
+- Faster threat detection.
+- Identifies complex attacks.
+- Helps incident investigation.
+- Improves security monitoring.
+
+### **Result**
+
+Log collection and correlation help identify suspicious activities by connecting related events from multiple system and network sources.
+
+## **Q.50) Write a case study on File Integrity Monitoring (FIM).**
+
+### **Aim**
+
+To understand how File Integrity Monitoring helps detect unauthorized changes to important files.
+
+### **Introduction**
+
+File Integrity Monitoring is a security technique that monitors important files and detects unauthorized modifications.
+
+It uses cryptographic hash functions such as SHA-256 to identify file changes.
+
+### **Case Study: Unauthorized Modification of Company Files**
+
+### **1. Situation**
+
+A company stores important configuration files and business records on a Linux server.
+
+An unauthorized user attempts to modify an important system configuration file.
+
+### **2. Initial File Monitoring**
+
+The administrator creates a baseline hash of the original file.
+
+Example:
+
+```
+sha256sum important.txt
+```
+
+The original hash is stored securely for future comparison.
+
+### **3. File Modification**
+
+An unauthorized user modifies the file.
+
+Example:
+
+```
+echo "Unauthorized changes" >> important.txt
+```
+
+### **4. Change Detection**
+
+The administrator generates a new hash:
+
+```
+sha256sum important.txt
+```
+
+The new hash is compared with the original hash.
+
+If the values differ, it indicates that the file has changed.
+
+### **5. Generate Alert**
+
+The FIM system generates an alert indicating unauthorized file modification.
+
+### **6. Investigation**
+
+The security administrator:
+
+- Identifies the modified file.
+- Checks file modification time.
+- Reviews user activity logs.
+- Identifies the responsible account if possible.
+- Checks whether the modification was authorized.
+
+### **7. Recovery**
+
+The administrator restores the original file from a trusted backup and strengthens file permissions.
+
+### **8. Prevention**
+
+- Monitor important files regularly.
+- Use strong access controls.
+- Maintain secure backups.
+- Review file modification alerts.
+- Restrict unauthorized access.
+
+### **Benefits of FIM**
+
+1. Detects unauthorized file changes.
+2. Protects important system files.
+3. Helps identify suspicious activities.
+4. Supports digital forensic investigations.
+5. Improves system security.
+
+### **Result**
+
+File Integrity Monitoring helps detect unauthorized modifications by comparing file hash values and alerting administrators when changes occur.
+
+All 50 completed!
+
+## **Practical preparation progress**
+
+**IDS/IPS Practical Question Bank**
+
+# **50/50**
+
+100% completed
+
+All 10 sets solved, 5 questions per set.
+
+You can now ask me to create the remaining five-question `.txt` files, keeping the answers exactly as written.
