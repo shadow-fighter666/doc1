@@ -1,0 +1,938 @@
+# **IDS/IPS Practical Questions – Set 3**
+
+Q.11–Q.15
+
+This set covers false alerts, custom IPS signatures, Windows Firewall, network monitoring and encrypted traffic.
+
+## **Q.11) Detailed Report on False Positive and False Negative**
+
+**Aim:** To understand false positives and false negatives in IDS/IPS.
+
+**Introduction:**
+
+IDS/IPS monitors network traffic to detect suspicious and malicious activities. Sometimes it produces incorrect results called false positives and false negatives.
+
+**1. False Positive**
+
+A false positive occurs when IDS identifies normal or legitimate activity as malicious.
+
+**Example:** A legitimate user visits a website, but IDS generates an attack alert.
+
+**Causes:**
+
+- Incorrect detection rules.
+- Poorly configured signatures.
+- Normal traffic matching attack patterns.
+- Improper threshold settings.
+
+**2. False Negative**
+
+A false negative occurs when IDS fails to detect an actual attack.
+
+**Example:** An attacker performs a SQL injection attack, but IDS does not generate an alert.
+
+**Causes:**
+
+- Outdated signatures.
+- Unknown attacks.
+- Encrypted traffic.
+- Incorrect IDS configuration.
+- Evasion techniques.
+
+**Difference between False Positive and False Negative**
+
+| False Positive                         | False Negative                  |
+| -------------------------------------- | ------------------------------- |
+| Normal activity detected as an attack. | Actual attack is not detected.  |
+| Creates unnecessary alerts.            | Allows attacks to go unnoticed. |
+| Wastes analyst time.                   | Creates security risks.         |
+| Reduces detection accuracy.            | Reduces security protection.    |
+
+**How to Reduce Them**
+
+1. Regularly update IDS signatures.
+2. Fine-tune detection rules.
+3. Monitor network traffic.
+4. Use anomaly-based detection.
+5. Test IDS configurations regularly.
+
+**Result:** Successfully studied false positives and false negatives and understood their impact on IDS/IPS performance.
+
+## **Q.12) Create Custom Signatures for IPS**
+
+**Aim:** To create custom Snort signatures for detecting suspicious network activities.
+
+**Requirements:**
+
+- Kali Linux
+- Snort IDS/IPS
+- Terminal
+- Authorized test network
+
+**Step 1: Open the local rules file**
+
+```
+sudo nano /etc/snort/rules/local.rules
+```
+
+**Step 2: Create a custom ICMP detection rule**
+
+```
+alert icmp any any -> $HOME_NET any (msg:"ICMP Traffic Detected"; sid:1000010; rev:1;)
+```
+
+**Step 3: Create a custom HTTP detection rule**
+
+```
+alert tcp any any -> $HOME_NET 80 (msg:"HTTP Traffic Detected"; flow:to_server,established; sid:1000011; rev:1;)
+```
+
+**Step 4: Create a suspicious traffic detection rule**
+
+```
+alert tcp any any -> $HOME_NET 80 (msg:"Suspicious UNION SELECT Pattern"; flow:to_server,established; content:"UNION SELECT"; nocase; sid:1000012; rev:1;)
+```
+
+**Step 5: Save the rules**
+
+Press:
+
+```
+Ctrl + O
+Enter
+Ctrl + X
+```
+
+**Step 6: Test Snort configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+**Step 7: Run Snort**
+
+```
+sudo snort -i eth0 -c /etc/snort/snort.conf -A console
+```
+
+**Step 8: Generate test traffic**
+
+```
+ping -c 4 192.168.1.10
+```
+
+Replace the IP with an authorized target in your network.
+
+**Step 9: Observe alerts**
+
+Snort should display an alert when matching ICMP traffic is detected.
+
+**Important:** These are Snort alert rules, which detect and report traffic. To actually block traffic, use a supported inline IPS configuration, such as Snort with NFQUEUE and firewall integration.
+
+**Result:** Successfully created and tested custom Snort detection signatures.
+
+## **Q.13) Enable and Configure Windows Firewall Logging**
+
+**Aim:** To enable Windows Firewall logging and record network traffic activities.
+
+**Requirements:**
+
+- Windows 10/11
+- Administrator access
+- Windows Defender Firewall
+
+**Step 1: Open Windows Firewall**
+
+Press:
+
+```
+Win + R
+```
+
+Type:
+
+```
+wf.msc
+```
+
+Press Enter.
+
+**Step 2: Open Firewall Properties**
+
+Click:
+
+```
+Windows Defender Firewall with Advanced Security
+```
+
+Right-click the top-level option and select:
+
+```
+Properties
+```
+
+**Step 3: Configure Domain Profile**
+
+Select the Domain Profile tab.
+
+Under Logging, click Customize.
+
+**Step 4: Enable Logging**
+
+Set:
+
+```
+Log dropped packets: Yes
+Log successful connections: Yes
+```
+
+**Step 5: Set Log File Location**
+
+Use the default path:
+
+```
+%windir%\system32\LogFiles\Firewall\pfirewall.log
+```
+
+**Step 6: Set Log Size**
+
+Set the maximum log size, for example:
+
+```
+4096 KB
+```
+
+Click OK.
+
+**Step 7: Repeat for Other Profiles**
+
+Configure the same settings under:
+
+- Private Profile
+- Public Profile
+
+**Step 8: Generate Network Activity**
+
+Open Command Prompt and run:
+
+```
+ping 8.8.8.8
+```
+
+**Step 9: View Firewall Logs**
+
+Open Command Prompt as Administrator:
+
+```
+type %windir%\system32\LogFiles\Firewall\pfirewall.log
+```
+
+**Step 10: Filter Dropped Packets**
+
+```
+Select-String "DROP" "$env:windir\system32\LogFiles\Firewall\pfirewall.log"
+```
+
+**Expected Output:**
+
+```
+DROP TCP 192.168.1.10 192.168.1.20 ...
+ALLOW TCP 192.168.1.10 8.8.8.8 ...
+```
+
+*Actual entries depend on firewall activity and configured rules.*
+
+**Result:** Successfully enabled Windows Firewall logging and examined allowed and dropped network traffic.
+
+## **Q.14) Configure an IDS to Monitor Network Traffic for Potential Security Threats**
+
+**Aim:** To configure Snort IDS to monitor network traffic and detect suspicious activities.
+
+**Requirements:**
+
+- Kali Linux
+- Snort IDS
+- Nmap
+- Network interface
+
+**Step 1: Update Kali Linux**
+
+```
+sudo apt update
+```
+
+**Step 2: Install Snort**
+
+```
+sudo apt install snort -y
+```
+
+**Step 3: Identify Network Interface**
+
+```
+ip a
+```
+
+Example interface:
+
+```
+eth0
+```
+
+**Step 4: Configure HOME_NET**
+
+Open Snort configuration:
+
+```
+sudo nano /etc/snort/snort.conf
+```
+
+Find and configure:
+
+```
+ipvar HOME_NET 192.168.1.0/24
+```
+
+Replace this with your actual local network range.
+
+**Step 5: Create Custom Detection Rules**
+
+```
+sudo nano /etc/snort/rules/local.rules
+```
+
+Add the following rules:
+
+Rule 1 – Detect ICMP traffic:
+
+```
+alert icmp any any -> $HOME_NET any (msg:"ICMP Traffic Detected"; sid:1000020; rev:1;)
+```
+
+Rule 2 – Detect suspicious TCP traffic:
+
+```
+alert tcp any any -> $HOME_NET 23 (msg:"Telnet Traffic Detected"; sid:1000021; rev:1;)
+```
+
+**Step 6: Test Configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+**Step 7: Start IDS Monitoring**
+
+```
+sudo snort -i eth0 -c /etc/snort/snort.conf -A console
+```
+
+**Step 8: Generate Test Traffic**
+
+Open another terminal:
+
+```
+ping -c 4 192.168.1.10
+```
+
+**Step 9: Perform Network Scanning**
+
+```
+nmap -sS 192.168.1.10
+```
+
+Use an authorized lab target.
+
+**Step 10: Observe Snort Alerts**
+
+Snort will display alerts when traffic matches configured detection rules.
+
+Example:
+
+```
+ICMP Traffic Detected
+```
+
+**Result:** Successfully configured Snort IDS to monitor network traffic and detect suspicious activities.
+
+## **Q.15) Detailed Report on How Network-Based IDS Handles Encrypted Traffic**
+
+**Aim:** To understand how Network-Based Intrusion Detection Systems (NIDS) monitor and detect threats in encrypted network traffic.
+
+**Introduction:**
+
+A Network-Based Intrusion Detection System (NIDS) monitors network traffic to identify suspicious activities and cyberattacks.
+
+Modern networks use encryption protocols such as SSL and TLS to protect data during communication.
+
+However, encryption makes it difficult for IDS to directly inspect the actual contents of network packets.
+
+**How NIDS Handles Encrypted Traffic**
+
+**1. Traffic Monitoring**
+
+NIDS captures encrypted packets travelling through the network.
+
+**2. Metadata Analysis**
+
+Even when data is encrypted, NIDS can examine:
+
+- Source and destination IP addresses.
+- Port numbers.
+- Packet sizes.
+- Communication duration.
+- Traffic frequency.
+
+**3. Protocol Analysis**
+
+NIDS identifies protocols such as HTTPS, TLS and VPN traffic.
+
+**4. Behaviour Analysis**
+
+NIDS detects unusual network behaviour, such as:
+
+- Unusual traffic volume.
+- Repeated connection attempts.
+- Suspicious communication patterns.
+- Connections to suspicious IP addresses.
+
+**5. Signature-Based Detection**
+
+NIDS uses known signatures to identify suspicious patterns in observable traffic. However, it cannot match signatures against encrypted application payloads without access to decrypted data.
+
+**6. Decryption and Inspection**
+
+Encrypted traffic can be inspected by decrypting it through authorized methods, such as:
+
+- TLS inspection at a security gateway.
+- Decryption at a proxy.
+- Monitoring traffic after decryption at the endpoint.
+
+**7. Alert Generation**
+
+When suspicious activity is detected, NIDS generates alerts for security analysts.
+
+[Leveraging GigaSECURE Inline TLS Decryption for Threat Detection using ThreatINSIGHT (5.15)](https://images.openai.com/static-rsc-4/t5r_bFI1oxaAc0ZT7SnJdLhsmR3HjMqK6o-PpvwR1IAzPvK8-kAQRMHZiDQGkgENmhQDjDqEkSspb7t0YAylimUXjHGadQyptZxh-5WLzL3NHeioXQ2UNL9uMyQZpH6x0UCOo_qM9s5P7RGyVA6W8-RAQMWfxF3tAh2_bOXK4lA?purpose=inline)
+
+[docs.gigamon.com](https://docs.gigamon.com/gvd/Content/GigamonValidatedDesigns/GVDs/5.15.00/Leveraging_GigaSECURE_Inline_TLS_Decryption_for_Threat_Detection_using_ThreatINSIGHT__5_15_.html?utm_source=chatgpt.com)
+
+**Challenges of Encrypted Traffic**
+
+1. Payload contents cannot be directly read.
+2. Malware hidden inside encrypted communication may go undetected.
+3. Decryption requires additional resources.
+4. Privacy and legal concerns may limit inspection.
+5. Some encryption techniques reduce visibility into connection metadata.
+
+**Methods to Improve Detection**
+
+1. Use TLS inspection where legally and technically appropriate.
+2. Monitor network metadata.
+3. Use behavioural and anomaly-based detection.
+4. Monitor endpoint activities.
+5. Update IDS signatures regularly.
+6. Integrate NIDS with SIEM systems.
+
+**Example:**
+
+Suppose an employee's computer communicates with a suspicious external server using HTTPS.
+
+Although NIDS cannot directly read the encrypted message, it can identify unusual connection patterns and generate an alert for investigation.
+
+**Advantages:**
+
+- Detects suspicious network behaviour.
+- Monitors encrypted connections.
+- Helps identify unusual communication.
+- Improves overall network security.
+
+**Conclusion:**
+
+NIDS cannot directly inspect encrypted payloads without decryption. However, it can use metadata, traffic behaviour and endpoint information to identify potential threats.
+
+**Result:** Successfully studied how Network-Based IDS handles encrypted traffic and the techniques used to detect threats in encrypted communication.
+
+Set 3 completed
+
+**Progress: 15/50 practicals completed.**
+
+## **Next set: Q.16–Q.20**
+
+1. Analyze Snort Alert Logs.
+2. Configure Audit Policies.
+3. Verify the Legitimacy of an IDS Alert.
+4. Perform Any 5 Nmap Commands.
+5. Escalate IDS Alerts to Incident Response Teams.
+
+Say **Next** to continue.
+# **IDS/IPS Practical Questions – Set 4**
+
+Q.16–Q.20
+
+This set covers Snort alert analysis, Linux audit policies, IDS alert verification, Nmap scanning and incident escalation.
+
+## **Q.16) Analyze Snort Alert Logs**
+
+**Aim:** To analyze Snort alert logs and identify suspicious network activities.
+
+**Requirements:**
+
+- Kali Linux
+- Snort IDS
+- Terminal
+
+**Step 1: Check Snort log directory**
+
+```
+sudo ls -l /var/log/snort/
+```
+
+**Step 2: Start Snort in alert logging mode**
+
+```
+sudo snort -i eth0 -c /etc/snort/snort.conf -A fast -l /var/log/snort
+```
+
+Replace `eth0` with your active interface.
+
+**Step 3: Generate network traffic**
+
+Open another terminal:
+
+```
+ping -c 4 192.168.1.10
+```
+
+**Step 4: View Snort alert logs**
+
+```
+sudo cat /var/log/snort/alert
+```
+
+**Step 5: Display the latest alerts**
+
+```
+sudo tail -n 10 /var/log/snort/alert
+```
+
+**Step 6: Search for specific alerts**
+
+```
+sudo grep "ICMP" /var/log/snort/alert
+```
+
+**Step 7: Analyze the alert information**
+
+Check the following details:
+
+- Date and time of the alert.
+- Source IP address.
+- Destination IP address.
+- Protocol used.
+- Alert message.
+- Signature ID (SID).
+
+**Example Output:**
+
+```
+[**] [1:1000001:1] ICMP Traffic Detected [**]
+[Priority: 0]
+{ICMP} 192.168.1.5 -> 192.168.1.10
+```
+
+**Step 8: Prepare an analysis**
+
+Identify the source, destination and type of traffic. Decide whether the activity is normal or suspicious after investigation.
+
+**Result:** Successfully analyzed Snort alert logs and identified network activity using alert details.
+
+## **Q.17) Configure Audit Policies**
+
+**Aim:** To configure Linux audit policies using the Auditd service and monitor important system activities.
+
+**Requirements:**
+
+- Kali Linux
+- Auditd
+- Root permissions
+
+**Step 1: Update the system**
+
+```
+sudo apt update
+```
+
+**Step 2: Install Auditd**
+
+```
+sudo apt install auditd audispd-plugins -y
+```
+
+**Step 3: Start Auditd service**
+
+```
+sudo systemctl enable --now auditd
+```
+
+**Step 4: Check Auditd status**
+
+```
+sudo systemctl status auditd
+```
+
+**Step 5: Add a file monitoring audit rule**
+
+```
+sudo auditctl -w /etc/passwd -p wa -k passwd_changes
+```
+
+This monitors write and attribute changes to `/etc/passwd`.
+
+**Step 6: Add a login monitoring rule**
+
+```
+sudo auditctl -w /var/log/auth.log -p wa -k login_monitor
+```
+
+This monitors changes to the authentication log file.
+
+**Step 7: Check configured audit rules**
+
+```
+sudo auditctl -l
+```
+
+**Step 8: Generate test activity**
+
+```
+sudo touch /tmp/audit_test.txt
+```
+
+**Step 9: Search audit logs**
+
+```
+sudo ausearch -k passwd_changes
+```
+
+For the temporary test file, you can add a rule first:
+
+```
+sudo auditctl -w /tmp/audit_test.txt -p wa -k test_file
+```
+
+Then modify it:
+
+```
+echo "Audit test" | sudo tee -a /tmp/audit_test.txt
+```
+
+Search:
+
+```
+sudo ausearch -k test_file
+```
+
+**Step 10: View audit logs**
+
+```
+sudo tail -n 20 /var/log/audit/audit.log
+```
+
+**Result:** Successfully configured Linux audit policies and monitored important file activities using Auditd.
+
+*Note: Audit rules added using `auditctl` are temporary and may not survive a reboot. Persistent rules can be configured in `/etc/audit/rules.d/`.*
+
+## **Q.18) Detailed Report on How to Verify the Legitimacy of an IDS Alert**
+
+**Aim:** To understand how to verify whether an IDS alert is genuine or a false positive.
+
+**Introduction:**
+
+An IDS generates alerts when it detects suspicious network activities. However, every alert is not a real attack. Therefore, security analysts must verify the alert before taking action.
+
+**Steps to Verify an IDS Alert**
+
+**Step 1: Check Alert Details**
+
+Examine:
+
+- Alert ID.
+- Date and time.
+- Source IP address.
+- Destination IP address.
+- Protocol.
+- Attack description.
+
+**Step 2: Check the Source IP**
+
+Identify whether the source IP belongs to a trusted user, internal system or unknown device.
+
+**Step 3: Analyze Network Traffic**
+
+Use Wireshark to examine suspicious network packets.
+
+```
+sudo wireshark
+```
+
+Alternatively, capture traffic using:
+
+```
+sudo tcpdump -i eth0 -nn
+```
+
+**Step 4: Check IDS Signatures**
+
+Verify whether the triggered signature correctly identifies the reported activity.
+
+**Step 5: Correlate Logs**
+
+Compare IDS alerts with:
+
+- Firewall logs.
+- System logs.
+- Authentication logs.
+- SIEM alerts.
+
+**Step 6: Identify False Positives**
+
+Check whether legitimate activities have triggered the alert.
+
+**Step 7: Confirm the Threat**
+
+If the activity is genuinely malicious, classify it as a security incident.
+
+**Step 8: Take Action**
+
+- Block malicious IP addresses if appropriate.
+- Isolate affected systems.
+- Inform the security team.
+- Update detection rules if required.
+
+**Example:**
+
+Snort detects repeated connection attempts from an unknown IP address.
+
+The analyst checks firewall logs and network traffic. If the activity is confirmed as unauthorized scanning, the alert is considered legitimate.
+
+**Result:** Successfully studied the process of verifying IDS alerts and identifying genuine threats and false positives.
+
+## **Q.19) Perform Any Five Nmap Commands**
+
+**Aim:** To perform five different network scanning operations using Nmap.
+
+**Requirements:**
+
+- Kali Linux
+- Nmap
+- Authorized target machine
+
+Example target IP:
+
+```
+192.168.1.10
+```
+
+**Step 1: Install Nmap**
+
+```
+sudo apt update
+sudo apt install nmap -y
+```
+
+**Step 2: Check Nmap version**
+
+```
+nmap --version
+```
+
+**Command 1: Basic Port Scan**
+
+```
+nmap 192.168.1.10
+```
+
+Purpose: Identifies commonly scanned open TCP ports.
+
+**Command 2: TCP SYN Scan**
+
+```
+sudo nmap -sS 192.168.1.10
+```
+
+Purpose: Performs a SYN scan to identify open TCP ports.
+
+**Command 3: Service Version Detection**
+
+```
+nmap -sV 192.168.1.10
+```
+
+Purpose: Identifies services and their versions.
+
+**Command 4: Operating System Detection**
+
+```
+sudo nmap -O 192.168.1.10
+```
+
+Purpose: Attempts to identify the target operating system.
+
+**Command 5: UDP Scan**
+
+```
+sudo nmap -sU -F 192.168.1.10
+```
+
+Purpose: Scans commonly used UDP ports.
+
+**Step 3: Save Scan Results**
+
+```
+nmap -oN nmap_results.txt 192.168.1.10
+```
+
+**Step 4: Display Results**
+
+```
+cat nmap_results.txt
+```
+
+**Expected Output:**
+
+```
+PORT     STATE  SERVICE
+22/tcp   open   ssh
+80/tcp   open   http
+443/tcp  open   https
+```
+
+Actual results depend on the target machine.
+
+**Result:** Successfully performed five different Nmap scanning operations to identify open ports, services, operating systems and network information.
+
+## **Q.20) Detailed Report on How to Escalate IDS Alerts to Incident Response Teams**
+
+**Aim:** To understand the process of escalating IDS alerts to the incident response team for investigation and resolution.
+
+**Introduction:**
+
+IDS monitors network traffic and generates alerts when suspicious activities are detected.
+
+Alert escalation means forwarding important security alerts to the responsible security team for further investigation and action.
+
+**Steps for Alert Escalation**
+
+**Step 1: Alert Detection**
+
+IDS detects suspicious network activity and generates an alert.
+
+Example: Multiple failed login attempts.
+
+**Step 2: Alert Classification**
+
+Classify the alert according to severity:
+
+- Low – Minor suspicious activity.
+- Medium – Possible security threat.
+- High – Serious suspicious activity.
+- Critical – Confirmed or suspected major security incident.
+
+**Step 3: Initial Investigation**
+
+The security analyst checks:
+
+- Source IP address.
+- Destination IP address.
+- Attack type.
+- Event timestamp.
+- Affected systems.
+
+**Step 4: Validate the Alert**
+
+Determine whether the alert is genuine or a false positive.
+
+**Step 5: Create an Incident Ticket**
+
+Record the incident details in the organization's ticketing system.
+
+Include:
+
+- Alert ID.
+- Description.
+- Severity.
+- Evidence.
+- Affected systems.
+- Recommended actions.
+
+**Step 6: Escalate to the Security Team**
+
+Forward high-priority alerts to the appropriate team.
+
+Example:
+
+- L1 SOC Analyst – Initial investigation.
+- L2 SOC Analyst – Detailed analysis.
+- Incident Response Team – Containment and recovery.
+
+**Step 7: Incident Containment**
+
+The incident response team may:
+
+- Block malicious IP addresses.
+- Disable compromised accounts.
+- Isolate infected systems.
+- Stop malicious network connections.
+
+**Step 8: Eradication and Recovery**
+
+Remove malware, fix vulnerabilities and restore affected systems.
+
+**Step 9: Documentation**
+
+Prepare a final incident report containing the investigation, actions taken and recommendations.
+
+[What is SOC? Security Operations Center Explained](https://images.openai.com/static-rsc-4/f7-q2FOVq7WDx6s3vwaLZxpUF_Wk9_mNFzDNbdeGbctvLw3qPne-kUEDu5OQGQ1ThSX9xR2dqXuIGnjg5ldPwomt8Sm7vdmIWX9WFF6gBeT22esvQipMcXOd8FOMYJCIGSfXS5HCm0_UkSpZyoGxETHGOlqIG31ut7urozuQ-Z0?purpose=inline)
+
+[ctrlaltnod.com](https://www.ctrlaltnod.com/explanations/what-is-soc-security-operations-center-explained/?utm_source=chatgpt.com)
+
+**Example:**
+
+Suppose Snort detects repeated unauthorized login attempts from an unknown IP address.
+
+1. Snort generates an alert.
+2. L1 analyst examines the alert.
+3. The activity is confirmed as suspicious.
+4. The alert is escalated to L2.
+5. The incident response team blocks the malicious source and investigates the affected account.
+6. The incident is documented.
+
+**Advantages of Alert Escalation**
+
+1. Faster incident response.
+2. Better communication between teams.
+3. Reduced security risks.
+4. Proper investigation of threats.
+5. Improved organizational security.
+
+**Result:** Successfully studied the process of escalating IDS alerts to incident response teams for effective threat management.
+
+Set 4 completed
+
+## **Practical progress**
+
+**Completed practicals**
+
+# **20/50**
+
+40% of the practical question bank completed.
+
+## **Next set: Q.21–Q.25**
+
+1. Basic Configuration of Snort.
+2. Components That Analyze Network Traffic.
+3. Test Snort Tool with Simple Commands.
+4. Detailed Report on Intrusion Prevention System (IPS).
+5. Install Nmap.
+
+**Say "Next" to continue.**
