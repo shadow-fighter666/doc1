@@ -1,0 +1,876 @@
+# **IDS/IPS Practical Questions – Solutions**
+
+I'll solve your uploaded **IDS_IPS_Practical_Questions.docx** in batches of 5 questions.
+
+For every practical, I'll provide:
+
+1. **Aim**
+2. **Requirements**
+3. **Commands** – proper Linux/Kali terminal commands.
+4. **Step-by-step procedure**
+5. **Expected output**
+6. **Result**
+
+Commands will be easy to understand and suitable for practical examinations. I'll use Kali Linux wherever possible and Windows commands when required.
+
+# **Set 1: Questions 1–5**
+
+## **Q.1) Install Snort IDS on a Linux Machine**
+
+**Aim:** To install and configure Snort IDS on a Kali Linux machine.
+
+**Requirements:**
+
+- Kali Linux
+- Internet connection
+- Root/sudo access
+- Snort IDS
+
+**Step 1: Update the system**
+
+```
+sudo apt update
+sudo apt upgrade -y
+```
+
+**Step 2: Install Snort**
+
+```
+sudo apt install snort -y
+```
+
+During installation, if asked for the HOME_NET network range, enter your local network range, for example:
+
+```
+192.168.1.0/24
+```
+
+**Step 3: Check Snort installation**
+
+```
+snort -V
+```
+
+Expected output: Snort version and installation information.
+
+**Step 4: Find network interface**
+
+```
+ip a
+```
+
+Identify your active interface, such as `eth0`, `wlan0` or `ens33`.
+
+**Step 5: Test Snort configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+Expected output:
+
+```
+Snort successfully validated the configuration!
+```
+
+**Step 6: Run Snort IDS**
+
+Replace `eth0` with your actual network interface.
+
+```
+sudo snort -i eth0 -c /etc/snort/snort.conf -A console
+```
+
+Snort will start monitoring network traffic.
+
+**Result:** Snort IDS was successfully installed, configured and executed on Kali Linux.
+
+## **Q.2) Perform Port Scanning Using Nmap**
+
+**Aim:** To scan open ports on a target system using Nmap.
+
+**Requirements:**
+
+- Kali Linux
+- Nmap
+- Target machine (authorized lab machine)
+
+**Step 1: Install Nmap**
+
+```
+sudo apt update
+sudo apt install nmap -y
+```
+
+**Step 2: Check Nmap version**
+
+```
+nmap --version
+```
+
+**Step 3: Find your IP address**
+
+```
+ip addr
+```
+
+**Step 4: Perform port scanning**
+
+Example target IP: `192.168.1.10`
+
+```
+nmap 192.168.1.10
+```
+
+**Step 5: Display open ports and services**
+
+```
+nmap -sV 192.168.1.10
+```
+
+**Step 6: Scan all TCP ports**
+
+```
+nmap -p- 192.168.1.10
+```
+
+**Step 7: Save scan results**
+
+```
+nmap -oN scan.txt 192.168.1.10
+```
+
+**Expected Output:**
+
+```
+PORT     STATE  SERVICE
+22/tcp   open   ssh
+80/tcp   open   http
+443/tcp  open   https
+```
+
+*Note: Actual results depend on the target machine.*
+
+**Result:** Successfully performed port scanning using Nmap and identified open ports and running services.
+
+## **Q.3) Execute Step-by-Step Process of Log Creation**
+
+**Aim:** To create and generate system logs in Linux.
+
+**Requirements:**
+
+- Kali Linux
+- Terminal
+- Root permissions
+
+**Step 1: Create a log directory**
+
+```
+sudo mkdir -p /var/log/practical
+```
+
+**Step 2: Create a log file**
+
+```
+sudo touch /var/log/practical/system.log
+```
+
+**Step 3: Set file permissions**
+
+```
+sudo chmod 640 /var/log/practical/system.log
+```
+
+**Step 4: Generate a log entry**
+
+```
+echo "$(date) - System monitoring started" | sudo tee -a /var/log/practical/system.log
+```
+
+**Step 5: Generate another log entry**
+
+```
+echo "$(date) - Network activity detected" | sudo tee -a /var/log/practical/system.log
+```
+
+**Step 6: Display the log file**
+
+```
+sudo cat /var/log/practical/system.log
+```
+
+**Step 7: Monitor logs continuously**
+
+```
+sudo tail -f /var/log/practical/system.log
+```
+
+Press `Ctrl + C` to stop monitoring.
+
+**Additional command: Generate a system log using logger**
+
+```
+logger "IDS practical log generated"
+```
+
+Check the system journal:
+
+```
+journalctl -n 20
+```
+
+**Expected Output:**
+
+```
+14 Dec 2026 - System monitoring started
+14 Dec 2026 - Network activity detected
+```
+
+**Result:** Successfully created, generated and displayed system log entries in Linux.
+
+## **Q.4) Execute Five Nmap Commands**
+
+**Aim:** To perform different types of network scanning using five Nmap commands.
+
+**Requirements:**
+
+- Kali Linux
+- Nmap
+- Authorized target IP address
+
+Example target: `192.168.1.10`
+
+**Command 1: Basic Scan**
+
+```
+nmap 192.168.1.10
+```
+
+Purpose: Identifies open ports on the target machine.
+
+**Command 2: Service Version Detection**
+
+```
+nmap -sV 192.168.1.10
+```
+
+Purpose: Identifies services and their versions running on open ports.
+
+**Command 3: Operating System Detection**
+
+```
+sudo nmap -O 192.168.1.10
+```
+
+Purpose: Attempts to identify the target operating system.
+
+**Command 4: SYN Scan**
+
+```
+sudo nmap -sS 192.168.1.10
+```
+
+Purpose: Performs a TCP SYN scan to identify open ports.
+
+**Command 5: Aggressive Scan**
+
+```
+sudo nmap -A 192.168.1.10
+```
+
+Purpose: Performs OS detection, service detection, default scripts and traceroute.
+
+**Expected Output:**
+
+```
+PORT     STATE  SERVICE
+22/tcp   open   ssh
+80/tcp   open   http
+443/tcp  open   https
+```
+
+**Result:** Successfully executed five different Nmap commands to identify network ports, services and system information.
+
+## **Q.5) Set Up IDS to Monitor VPN Traffic**
+
+**Aim:** To configure Snort IDS to monitor network traffic passing through a VPN interface.
+
+**Requirements:**
+
+- Kali Linux
+- Snort IDS
+- Configured VPN connection
+- VPN network interface (tun0 or wg0)
+
+**Step 1: Connect to VPN**
+
+Connect to your authorized VPN server using your VPN client.
+
+**Step 2: Identify VPN interface**
+
+```
+ip a
+```
+
+Look for VPN interfaces such as:
+
+```
+tun0
+wg0
+```
+
+**Step 3: Open Snort configuration**
+
+```
+sudo nano /etc/snort/snort.conf
+```
+
+Find the HOME_NET variable and configure it according to your VPN subnet.
+
+Example:
+
+```
+ipvar HOME_NET 10.8.0.0/24
+```
+
+Save the file using `Ctrl + O`, Enter and `Ctrl + X`.
+
+**Step 4: Create a custom IDS rule**
+
+```
+sudo nano /etc/snort/rules/local.rules
+```
+
+Add this rule:
+
+```
+alert icmp any any -> $HOME_NET any (msg:"ICMP Traffic Detected on VPN"; sid:1000001; rev:1;)
+```
+
+This rule generates an alert when ICMP traffic is detected towards the VPN network.
+
+**Step 5: Verify the configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+**Step 6: Start monitoring VPN traffic**
+
+For a VPN interface named `tun0`:
+
+```
+sudo snort -i tun0 -c /etc/snort/snort.conf -A console
+```
+
+**Step 7: Generate test traffic**
+
+From another authorized machine connected to the VPN:
+
+```
+ping 10.8.0.1
+```
+
+Replace the IP with the VPN machine's actual address.
+
+**Step 8: Observe Snort alerts**
+
+Snort displays matching ICMP alerts in the terminal.
+
+To save logs, stop the current process and run:
+
+```
+sudo snort -i tun0 -c /etc/snort/snort.conf -A fast -l /var/log/snort
+```
+
+View the generated logs:
+
+```
+sudo ls -l /var/log/snort
+```
+
+**Important:** Monitoring `tun0` or `wg0` lets Snort inspect decrypted inner VPN traffic. Monitoring the physical network interface generally shows encrypted VPN tunnel packets instead.
+
+**Result:** Successfully configured Snort IDS to monitor VPN traffic and generate alerts for matching network activity.
+
+Set 1 completed
+
+**Completed:** Q.1 to Q.5 out of 50 practicals.
+
+Next batch will cover:
+
+- Q.6) Configure IDS to detect SQL Injection attacks.
+- Q.7) Filter Event Logs in Windows.
+- Q.8) Incident Response with SIEM.
+- Q.9) Retrieve last five error/warning entries from system logs.
+- Q.10) Impact of outdated signatures on IPS effectiveness.
+
+I'll maintain the same format, including executable commands, configuration steps and expected outputs.
+
+**Say "Next" to continue with Q.6–Q.10.**
+# **IDS/IPS Practical Questions – Set 2**
+
+Q.6–Q.10
+
+This set covers Snort rules, Windows Event Viewer, SIEM incident response, Linux log analysis and IPS signatures.
+
+## **Q.6) Configure IDS to Detect SQL Injection Attacks**
+
+**Aim:** To configure Snort IDS to detect possible SQL Injection attacks.
+
+**Requirements:**
+
+- Kali Linux
+- Snort IDS
+- Web server or authorized testing environment
+
+**Step 1: Open Snort local rules**
+
+```
+sudo nano /etc/snort/rules/local.rules
+```
+
+**Step 2: Add SQL Injection detection rules**
+
+Add the following rules:
+
+```
+alert tcp any any -> $HOME_NET 80 (msg:"SQL Injection - UNION SELECT detected"; flow:to_server,established; content:"UNION"; nocase; content:"SELECT"; nocase; sid:1000002; rev:1;)
+```
+
+```
+alert tcp any any -> $HOME_NET 80 (msg:"SQL Injection - OR 1=1 detected"; flow:to_server,established; content:"OR"; nocase; content:"1=1"; sid:1000003; rev:1;)
+```
+
+These rules look for suspicious SQL-related patterns in HTTP traffic.
+
+**Step 3: Save the rules**
+
+Press `Ctrl + O`, Enter and `Ctrl + X`.
+
+**Step 4: Test Snort configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+**Step 5: Start Snort IDS**
+
+```
+sudo snort -i eth0 -c /etc/snort/snort.conf -A console
+```
+
+Replace `eth0` with your active interface.
+
+**Step 6: Generate test traffic**
+
+In your authorized lab, send a harmless test request containing a matching pattern:
+
+```
+curl "http://192.168.1.10/?id=1%20OR%201=1"
+```
+
+Replace the IP with your lab web server.
+
+**Step 7: Observe alerts**
+
+Snort should generate an alert similar to:
+
+```
+SQL Injection - OR 1=1 detected
+```
+
+**Result:** Successfully configured Snort IDS rules to detect suspicious SQL Injection patterns in HTTP traffic.
+
+*Note: These are basic pattern-matching rules, not complete SQL injection detection. HTTPS traffic must be decrypted or inspected at an appropriate endpoint.*
+
+## **Q.7) Filter Event Logs in Windows Operating System**
+
+**Aim:** To filter and examine Windows Event Logs to identify errors, warnings and security-related events.
+
+**Requirements:**
+
+- Windows operating system
+- Event Viewer
+
+**Step 1: Open Event Viewer**
+
+Press:
+
+```
+Win + R
+```
+
+Type:
+
+```
+eventvwr.msc
+```
+
+Press Enter.
+
+**Step 2: Open Windows Logs**
+
+Navigate to:
+
+```
+Event Viewer
+   → Windows Logs
+```
+
+You will see:
+
+- Application
+- Security
+- Setup
+- System
+- Forwarded Events
+
+**Step 3: Select System Logs**
+
+Click:
+
+```
+Windows Logs → System
+```
+
+**Step 4: Filter current log**
+
+Click on:
+
+```
+Filter Current Log
+```
+
+**Step 5: Select event levels**
+
+Select the required levels:
+
+- Critical
+- Error
+- Warning
+- Information
+
+For example, select Error and Warning.
+
+**Step 6: Apply Event ID filter**
+
+Enter the required Event IDs, for example:
+
+```
+41, 6008, 7000
+```
+
+These can help investigate unexpected shutdowns and service-related issues.
+
+**Step 7: View filtered logs**
+
+Click OK.
+
+The filtered events will be displayed.
+
+**Step 8: Check event details**
+
+Double-click any event to view:
+
+- Event ID
+- Date and time
+- Source
+- Level
+- Description
+
+**Step 9: Save filtered logs**
+
+Right-click the log and select:
+
+```
+Save Filtered Log File As
+```
+
+Save it as:
+
+```
+Filtered_Events.evtx
+```
+
+**Alternative PowerShell command:**
+
+Run PowerShell as Administrator:
+
+```
+Get-WinEvent -FilterHashtable @{
+    LogName='System'
+    Level=2,3
+} -MaxEvents 20
+```
+
+Here:
+
+- Level 2 = Error
+- Level 3 = Warning
+
+**Result:** Successfully filtered Windows Event Logs and identified important system errors and warnings.
+
+## **Q.8) Detailed Report on Incident Response with SIEM**
+
+**Aim:** To understand how SIEM helps in detecting, investigating and responding to cybersecurity incidents.
+
+**Introduction:**
+
+SIEM stands for Security Information and Event Management. It collects and analyzes security logs from different systems to identify suspicious activities.
+
+**Steps of Incident Response Using SIEM**
+
+**Step 1: Log Collection**
+
+SIEM collects logs from:
+
+- Firewalls
+- Servers
+- Computers
+- IDS/IPS
+- Applications
+- Network devices
+
+**Step 2: Log Normalization**
+
+Different log formats are converted into a common format for easy analysis.
+
+**Step 3: Event Correlation**
+
+SIEM connects multiple security events to identify suspicious patterns.
+
+Example:
+
+- Multiple failed login attempts.
+- Login from an unusual IP address.
+- Unauthorized access attempt.
+
+**Step 4: Threat Detection**
+
+SIEM identifies suspicious activities using rules, alerts and threat intelligence.
+
+**Step 5: Alert Generation**
+
+When suspicious activity is detected, SIEM generates an alert for the security team.
+
+**Step 6: Incident Investigation**
+
+The security analyst examines:
+
+- Source IP address
+- Event timestamps
+- User account
+- Attack type
+- Affected systems
+
+**Step 7: Incident Containment**
+
+The security team may:
+
+- Block malicious IP addresses.
+- Disable compromised accounts.
+- Isolate infected computers.
+- Stop suspicious processes.
+
+**Step 8: Eradication and Recovery**
+
+Remove malware, fix vulnerabilities, reset compromised credentials and restore affected systems.
+
+**Step 9: Documentation**
+
+Prepare an incident report containing the attack details, actions taken and recommendations.
+
+**Example:**
+
+If an attacker tries multiple passwords on an employee account, SIEM detects repeated failed login attempts and generates a brute-force alert.
+
+[Evaluating Security Alerts: A day In a Security Operations Centre | by Glorious Israel | Jan, 2026 | Medium](https://images.openai.com/static-rsc-4/kF8OCa3apqasuIiNxZgowXFlnLKxNIO_GZxFDz-PcK4Sy-7SGrkZyDqlhBUI-sc_gvVvWNpiW0lg1L84II-I_LmjerPheKZcFCKeb0otuRf2Nxwcxb7zCloSGC4S0TMH-rfE4SL64KvhWGn-4VTGz3xDYKvMl89gv1NrhUVQcCs?purpose=inline)
+
+[medium.com](https://medium.com/%40gloriousisrael76/evaluating-security-alerts-a-day-in-a-security-operations-centre-925d100da877?utm_source=chatgpt.com)
+
+**Advantages of SIEM:**
+
+1. Real-time threat detection.
+2. Centralized log management.
+3. Faster incident investigation.
+4. Improved security monitoring.
+5. Supports compliance and reporting.
+
+**Result:** SIEM helps organizations detect, investigate and respond to security incidents effectively.
+
+## **Q.9) Retrieve and Display the Last Five Error or Warning Entries from the System Log File**
+
+**Aim:** To retrieve and display the last five error or warning entries from Linux system logs.
+
+**Requirements:**
+
+- Kali Linux
+- Terminal
+- Sudo permissions
+
+**Step 1: Open the terminal**
+
+**Step 2: View system logs**
+
+```
+sudo journalctl
+```
+
+This displays system journal entries.
+
+**Step 3: Display the last five error entries**
+
+```
+sudo journalctl -p err -n 5 --no-pager
+```
+
+Here:
+
+- `-p err` – Displays error-level logs.
+- `-n 5` – Displays the last five entries.
+- `--no-pager` – Displays output directly in the terminal.
+
+**Step 4: Display the last five warning entries**
+
+```
+sudo journalctl -p warning -n 5 --no-pager
+```
+
+**Step 5: Display both warnings and errors**
+
+```
+sudo journalctl -p warning..err -n 5 --no-pager
+```
+
+**Step 6: Save the output into a file**
+
+```
+sudo journalctl -p warning..err -n 5 --no-pager > system_errors.txt
+```
+
+**Step 7: Display the saved file**
+
+```
+cat system_errors.txt
+```
+
+**Expected Output:**
+
+```
+Dec 15 07:00:10 kali kernel: Warning message
+Dec 15 07:01:20 kali systemd: Service error
+Dec 15 07:02:30 kali kernel: Device warning
+```
+
+*Note: These are illustrative entries. Actual logs depend on system activity.*
+
+**Result:** Successfully retrieved and displayed the last five warning or error entries from Linux system logs.
+
+## **Q.10) Detailed Report on Impact of Outdated Signatures on IPS Effectiveness**
+
+**Aim:** To study how outdated signatures affect the effectiveness of an Intrusion Prevention System (IPS).
+
+**Introduction:**
+
+An Intrusion Prevention System (IPS) monitors network traffic and blocks malicious activities. It uses signatures to identify known attacks and threats.
+
+A signature is a set of rules or patterns used to detect specific malicious activities.
+
+**Impact of Outdated Signatures**
+
+**1. Failure to Detect New Attacks**
+
+Outdated signatures cannot identify newly discovered threats and attack patterns.
+
+**2. Increased Security Risk**
+
+Attackers can exploit vulnerabilities that are not covered by old signatures.
+
+**3. False Negatives**
+
+IPS may fail to detect actual attacks because the required detection signature is missing.
+
+**4. Reduced Protection**
+
+The system becomes less effective against modern malware, exploits and network attacks.
+
+**5. Increased Network Vulnerability**
+
+Attackers may enter the network without being detected or blocked.
+
+**6. Compliance Issues**
+
+Organizations may fail to meet security requirements because their threat detection systems are not updated.
+
+**Example:**
+
+Suppose an IPS contains old malware signatures but a new malware variant is released.
+
+The IPS may fail to recognize the new malware because its signature database does not contain the latest detection rules.
+
+**Steps to Maintain Updated Signatures**
+
+1. Regularly update IPS signatures.
+2. Enable automatic rule updates.
+3. Download signatures from trusted vendors.
+4. Test updated signatures before deployment.
+5. Monitor IPS alerts regularly.
+6. Remove outdated or unnecessary rules.
+7. Maintain backup copies of configurations.
+
+**Example: Updating Snort Rules**
+
+Update package information:
+
+```
+sudo apt update
+```
+
+Upgrade installed Snort packages:
+
+```
+sudo apt install --only-upgrade snort
+```
+
+If using Snort 2 with PulledPork, update the configured rule sources:
+
+```
+sudo pulledpork.pl -c /etc/snort/pulledpork.conf
+```
+
+Test the configuration after updating:
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+*Note: The PulledPork command applies only if PulledPork and its configuration are installed.*
+
+**Advantages of Updated Signatures**
+
+- Better threat detection.
+- Reduced false negatives.
+- Improved network security.
+- Protection against newly identified attacks.
+- Better IPS performance.
+
+**Conclusion:**
+
+Outdated signatures reduce IPS effectiveness and increase the risk of cyberattacks. Regular signature updates are essential for maintaining strong network security.
+
+**Result:** Successfully studied the impact of outdated signatures on IPS effectiveness and understood the importance of regular signature updates.
+
+Set 2 completed
+
+**Completed: Q.1–Q.10 (10/50 practicals).**
+
+Next: **Set 3 – Q.11 to Q.15**
+
+1. False Positive and False Negative.
+2. Create Custom Signatures for IPS.
+3. Enable and Configure Windows Firewall Logging.
+4. Configure IDS to Monitor Network Traffic.
+5. How Network-Based IDS Handles Encrypted Traffic.
+
+Say **Next** to continue.
