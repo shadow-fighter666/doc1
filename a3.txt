@@ -1,0 +1,842 @@
+# **IDS/IPS Practical Questions – Set 5**
+
+Q.21–Q.25
+
+This set covers basic Snort configuration, network traffic analysis, Snort testing, IPS working and Nmap installation.
+
+## **Q.21) Perform Basic Configuration of Snort**
+
+**Aim:** To perform basic configuration of Snort IDS on Kali Linux.
+
+**Requirements:**
+
+- Kali Linux
+- Snort IDS
+- Terminal
+- Network interface
+
+**Step 1: Update the system**
+
+```
+sudo apt update
+```
+
+**Step 2: Install Snort**
+
+```
+sudo apt install snort -y
+```
+
+**Step 3: Check Snort version**
+
+```
+snort -V
+```
+
+**Step 4: Identify Network Interface**
+
+```
+ip a
+```
+
+Identify your active interface, such as `eth0` or `wlan0`.
+
+**Step 5: Open Snort Configuration File**
+
+```
+sudo nano /etc/snort/snort.conf
+```
+
+**Step 6: Configure HOME_NET**
+
+Find the HOME_NET variable and set your local network range.
+
+```
+ipvar HOME_NET 192.168.1.0/24
+```
+
+**Step 7: Configure Local Rules**
+
+Open the local rules file:
+
+```
+sudo nano /etc/snort/rules/local.rules
+```
+
+Add the following rule:
+
+```
+alert icmp any any -> $HOME_NET any (msg:"ICMP Traffic Detected"; sid:1000030; rev:1;)
+```
+
+**Step 8: Test Snort Configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+**Step 9: Start Snort**
+
+```
+sudo snort -i eth0 -c /etc/snort/snort.conf -A console
+```
+
+**Step 10: Generate Test Traffic**
+
+Open another terminal:
+
+```
+ping -c 4 192.168.1.10
+```
+
+**Expected Output:**
+
+```
+ICMP Traffic Detected
+```
+
+**Result:** Successfully performed basic Snort configuration and monitored network traffic.
+
+## **Q.22) Write a Detailed Report on Components That Analyze Network Traffic**
+
+**Aim:** To study the major components used to analyze network traffic and detect security threats.
+
+**Introduction:**
+
+Network traffic analysis is the process of monitoring and examining data travelling through a network to identify suspicious activities, attacks and performance problems.
+
+**Major Components**
+
+**1. Packet Capture**
+
+Captures network packets travelling through the network.
+
+Example tool: Wireshark.
+
+**2. Protocol Analyzer**
+
+Examines network protocols such as TCP, UDP, HTTP, DNS and ICMP.
+
+**3. Intrusion Detection System (IDS)**
+
+Monitors network traffic and generates alerts when suspicious activities are detected.
+
+Example: Snort.
+
+**4. Intrusion Prevention System (IPS)**
+
+Monitors network traffic and automatically blocks detected malicious activities.
+
+**5. Firewall**
+
+Filters incoming and outgoing network traffic based on security rules.
+
+**6. Network Monitoring Tools**
+
+Monitor network performance, bandwidth usage and communication between devices.
+
+**7. SIEM System**
+
+Collects and analyzes logs from multiple security devices to identify threats.
+
+Example: Splunk.
+
+**8. Deep Packet Inspection (DPI)**
+
+Examines packet contents and protocol information to identify suspicious patterns.
+
+[SOC Triad - Network Security Monitoring (NSM) & Network Detection Response (NDR)](https://images.openai.com/static-rsc-4/nVUo_yTwOCBhL0X3p4YpqGCph8UVBZlqpoKvsdzqNwBaZ95BLhJkn0bdSrqDWjn32wXVWE48-XtIl0PzUhjlt1aR11CD-eiO3KV6ePghRqDBU5FdEdqdmBKyJ29xA6g8GaPXVqaUDqCsa1G57joD5i_QAv6s09m5JN8J6Kf2TUA?purpose=inline)
+
+[croninity.com](https://www.croninity.com/post/data-exfiltration-simplified-overview?utm_source=chatgpt.com)
+
+**Working Process**
+
+1. Network devices generate traffic.
+2. Packet capture tools collect packets.
+3. Protocol analyzers examine communication.
+4. IDS detects suspicious activities.
+5. IPS blocks malicious traffic when configured.
+6. SIEM collects and correlates security events.
+7. Security analysts investigate generated alerts.
+
+**Advantages**
+
+- Detects network attacks.
+- Identifies suspicious activities.
+- Improves network security.
+- Helps investigate incidents.
+- Supports network performance monitoring.
+
+**Result:** Successfully studied the major components used for network traffic analysis and threat detection.
+
+## **Q.23) Test Snort Tool with Simple Commands**
+
+**Aim:** To test the Snort IDS tool using basic commands and verify its functionality.
+
+**Requirements:**
+
+- Kali Linux
+- Snort IDS
+- Terminal
+- Network interface
+
+**Step 1: Check Snort Version**
+
+```
+snort -V
+```
+
+Displays the installed Snort version.
+
+**Step 2: Check Snort Help**
+
+```
+snort -h
+```
+
+Displays available Snort commands and options.
+
+**Step 3: Test Snort Configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+Checks whether the configuration file is correct.
+
+**Step 4: Identify Network Interface**
+
+```
+ip a
+```
+
+Find the active network interface.
+
+**Step 5: Run Snort in Packet Monitoring Mode**
+
+```
+sudo snort -i eth0 -v
+```
+
+Displays captured network packets.
+
+**Step 6: Run Snort in Console Alert Mode**
+
+```
+sudo snort -i eth0 -c /etc/snort/snort.conf -A console
+```
+
+Displays security alerts directly in the terminal.
+
+**Step 7: Generate Test Traffic**
+
+Open another terminal:
+
+```
+ping -c 4 192.168.1.10
+```
+
+**Step 8: Observe Snort Output**
+
+Check whether Snort captures packets and generates alerts according to the configured rules.
+
+**Expected Output:**
+
+```
+Snort successfully validated the configuration!
+```
+
+Snort will also display packet information and matching alerts.
+
+**Result:** Successfully tested Snort using basic commands and verified its packet monitoring and alert generation functionality.
+
+## **Q.24) Detailed Report on Intrusion Prevention System (IPS)**
+
+**Aim:** To study the working, components, types and advantages of an Intrusion Prevention System.
+
+**Introduction:**
+
+An Intrusion Prevention System (IPS) is a network security technology that monitors network traffic and automatically blocks malicious activities.
+
+It helps protect systems from unauthorized access, malware and cyberattacks.
+
+**Working of IPS**
+
+**1. Traffic Monitoring**
+
+IPS continuously monitors incoming and outgoing network traffic.
+
+**2. Traffic Analysis**
+
+It examines network packets to identify suspicious activities.
+
+**3. Threat Detection**
+
+IPS detects threats using signatures, behaviour analysis and predefined security rules.
+
+**4. Decision Making**
+
+It determines whether the detected activity is legitimate or malicious.
+
+**5. Attack Prevention**
+
+IPS blocks malicious packets, connections or IP addresses.
+
+**6. Alert Generation**
+
+It generates alerts and records security events.
+
+**Types of IPS**
+
+**1. Network-Based IPS (NIPS)**
+
+Monitors network traffic and blocks malicious activities across a network.
+
+**2. Host-Based IPS (HIPS)**
+
+Installed on individual computers or servers to monitor system activities.
+
+**3. Wireless IPS (WIPS)**
+
+Monitors wireless networks and detects unauthorized wireless devices.
+
+**4. Network Behaviour Analysis (NBA)**
+
+Analyzes network traffic patterns to identify unusual activities.
+
+**Major Components**
+
+1. Detection Engine – Identifies suspicious activities.
+2. Signature Database – Stores known attack patterns.
+3. Analysis Engine – Examines network traffic.
+4. Prevention Engine – Blocks malicious traffic.
+5. Alert System – Generates security notifications.
+
+[Insight | Insight | Cyber Security | 資安監控中心（SOC）](https://images.openai.com/static-rsc-4/DIKf8RF8ogUTxnodyGcEVuoB-GIGJoPfTzuX_s37tVRpLPF4-4hhXb5nNKnPU5KKYSiensJOZa2lmY42Zw3LY8Zoi8O8L_oth6sY0qnMrZ37dSfxzV7K0BQnEdDbuJbbzUIsPndUQxreqNCgKjyhCRPGDaMZ8XrUDZrL-jWOHuk?purpose=inline)
+
+[cybersecurity-hk.com](https://www.cybersecurity-hk.com/soc.html?utm_source=chatgpt.com)
+
+**Advantages of IPS**
+
+1. Prevents cyberattacks.
+2. Blocks malicious network traffic.
+3. Provides real-time protection.
+4. Reduces unauthorized access.
+5. Improves network security.
+
+**Limitations of IPS**
+
+1. May generate false positives.
+2. Requires regular signature updates.
+3. Can affect network performance.
+4. Cannot detect every unknown attack.
+
+**Difference Between IDS and IPS**
+
+| IDS                              | IPS                                |
+| -------------------------------- | ---------------------------------- |
+| Detects threats.                 | Detects and blocks threats.        |
+| Generates alerts.                | Generates alerts and takes action. |
+| Usually passive.                 | Usually inline and active.         |
+| Does not normally block traffic. | Can block malicious traffic.       |
+
+**Result:** Successfully studied the working, types, components, advantages and limitations of IPS.
+
+## **Q.25) Install Nmap**
+
+**Aim:** To install and configure Nmap on Kali Linux for network scanning.
+
+**Requirements:**
+
+- Kali Linux
+- Internet connection
+- Terminal
+- Sudo permissions
+
+**Step 1: Open Terminal**
+
+Open the Kali Linux terminal.
+
+**Step 2: Update Package Information**
+
+```
+sudo apt update
+```
+
+**Step 3: Install Nmap**
+
+```
+sudo apt install nmap -y
+```
+
+**Step 4: Verify Installation**
+
+```
+nmap --version
+```
+
+Displays the installed Nmap version.
+
+**Step 5: View Nmap Help**
+
+```
+nmap -h
+```
+
+Displays available Nmap commands and options.
+
+**Step 6: Find Your IP Address**
+
+```
+ip a
+```
+
+**Step 7: Perform a Basic Scan**
+
+Use an authorized target IP address.
+
+```
+nmap 192.168.1.10
+```
+
+**Step 8: Perform Service Detection**
+
+```
+nmap -sV 192.168.1.10
+```
+
+**Step 9: Save Scan Results**
+
+```
+nmap -oN results.txt 192.168.1.10
+```
+
+**Step 10: View Saved Results**
+
+```
+cat results.txt
+```
+
+**Expected Output:**
+
+```
+Starting Nmap Scan
+PORT     STATE  SERVICE
+22/tcp   open   ssh
+80/tcp   open   http
+443/tcp  open   https
+
+Nmap scan completed.
+```
+
+Actual results depend on the target system.
+
+**Result:** Successfully installed Nmap on Kali Linux and performed network scanning to identify open ports and services.
+
+Set 5 completed
+
+## **Practical progress**
+
+**Completed**
+
+# **25/50**
+
+50% completed – halfway through!
+
+**Next set: Q.26–Q.30**
+
+1. Correlation in SIEM.
+2. Update Snort Rules to Detect New Threats.
+3. How SIEM Identifies and Handles Brute-Force Attacks.
+4. Where Snort Alert Logs Are Stored in Linux.
+5. Case Study: Real-Time SIEM Detection of Ransomware.
+
+Say **Next** to continue.
+# **IDS/IPS Practical Questions – Set 6**
+
+**Questions 26–30 | Simple, exam-oriented answers with commands and examples**
+
+## **Q.26) Make a report on Correlation in SIEM.**
+
+### **Aim**
+
+To understand how correlation works in a SIEM system to identify security threats.
+
+### **Introduction**
+
+SIEM stands for **Security Information and Event Management**. It collects logs from different devices such as firewalls, servers, IDS, IPS and computers.
+
+**Correlation** means connecting related events from different sources to identify suspicious activities.
+
+### **Steps of Correlation**
+
+1. **Log Collection:** SIEM collects logs from different devices.
+2. **Log Normalization:** It converts logs into a common format.
+3. **Event Analysis:** It examines events such as failed logins, unusual IP addresses and network traffic.
+4. **Correlation Rules:** It connects related events using predefined rules.
+5. **Alert Generation:** If suspicious activity is detected, SIEM generates an alert.
+6. **Incident Response:** The security team investigates and takes action.
+
+### **Example**
+
+Suppose an attacker tries to access a server:
+
+- Event 1: Firewall detects repeated connection attempts.
+- Event 2: Server records multiple failed login attempts.
+- Event 3: IDS detects suspicious network traffic.
+
+SIEM connects these events and identifies a possible brute-force attack.
+
+### **Benefits**
+
+- Detects complex attacks.
+- Reduces manual log analysis.
+- Provides centralized monitoring.
+- Helps in faster incident response.
+- Improves security visibility.
+
+### **Result**
+
+Correlation in SIEM helps identify security threats by connecting related events from multiple sources.
+
+## **Q.27) Update Snort rules to detect new threats.**
+
+### **Aim**
+
+To update Snort rules so that it can detect newly discovered threats.
+
+### **Introduction**
+
+Snort is an open-source IDS/IPS tool. It uses rules or signatures to identify malicious network traffic.
+
+Updating Snort rules helps detect new attacks and vulnerabilities.
+
+### **Step 1: Check Snort Version**
+
+```
+snort -V
+```
+
+### **Step 2: Update Package Information**
+
+```
+sudo apt update
+```
+
+### **Step 3: Update Snort**
+
+```
+sudo apt install --only-upgrade snort
+```
+
+### **Step 4: Update Rules**
+
+If your installation uses PulledPork, you can update rules with:
+
+```
+sudo pulledpork.pl -c /etc/pulledpork/pulledpork.conf
+```
+
+*Note: PulledPork must be installed and configured. Rule-update methods depend on the Snort version and installation.*
+
+### **Step 5: Check Local Rules**
+
+```
+sudo nano /etc/snort/rules/local.rules
+```
+
+Add a sample rule to detect ICMP traffic:
+
+```
+alert icmp any any -> $HOME_NET any (msg:"ICMP Traffic Detected"; sid:1000001; rev:1;)
+```
+
+### **Step 6: Test Snort Configuration**
+
+```
+sudo snort -T -c /etc/snort/snort.conf
+```
+
+Expected output: Snort reports that the configuration was successfully validated.
+
+### **Step 7: Run Snort**
+
+Replace `eth0` with your actual network interface.
+
+```
+sudo snort -A console -q -c /etc/snort/snort.conf -i eth0
+```
+
+Generate ICMP traffic from another authorized lab machine to test the rule.
+
+### **Benefits**
+
+- Detects newly known threats.
+- Improves network security.
+- Keeps detection signatures updated.
+- Helps reduce security risks.
+
+### **Result**
+
+Snort rules were updated and tested to improve detection of suspicious network traffic.
+
+## **Q.28) Describe step-by-step how a SIEM system identifies and handles a brute-force attack. Make a detailed report.**
+
+### **Aim**
+
+To understand how SIEM detects and handles brute-force attacks.
+
+### **Introduction**
+
+A **brute-force attack** is an attack in which an attacker repeatedly tries different passwords to gain unauthorized access to an account or system.
+
+SIEM monitors login activities and detects repeated failed login attempts.
+
+### **Step-by-Step Process**
+
+**Step 1: Log Collection**
+
+SIEM collects login logs from servers, computers, firewalls and applications.
+
+Example Linux command to view authentication logs:
+
+```
+sudo tail -f /var/log/auth.log
+```
+
+**Step 2: Monitor Login Attempts**
+
+SIEM monitors successful and failed login attempts.
+
+Example log:
+
+```
+Failed password for user admin from 192.168.1.50
+```
+
+**Step 3: Detect Repeated Failures**
+
+SIEM checks whether multiple failed login attempts are coming from the same IP address or targeting the same account.
+
+**Step 4: Apply Correlation Rules**
+
+Example detection rule:
+
+```
+IF failed_login_attempts > 5
+WITHIN 1 minute
+FROM same IP address
+THEN generate alert
+```
+
+**Step 5: Generate Alert**
+
+SIEM generates an alert indicating a possible brute-force attack.
+
+**Step 6: Investigate the Alert**
+
+The security team checks:
+
+- Source IP address.
+- Target username.
+- Number of failed attempts.
+- Login time and location.
+- Any successful login after repeated failures.
+
+**Step 7: Take Action**
+
+The security team may:
+
+- Block the suspicious IP address.
+- Temporarily lock the affected account.
+- Enable multi-factor authentication.
+- Reset compromised passwords.
+- Add the incident to the security report.
+
+### **Example**
+
+An attacker attempts to log in to an admin account using different passwords. After repeated failures, SIEM detects the activity and generates an alert. The security team investigates and blocks the suspicious source.
+
+### **Benefits**
+
+- Detects unauthorized login attempts.
+- Provides real-time alerts.
+- Helps prevent account compromise.
+- Supports quick incident response.
+
+### **Result**
+
+SIEM helps detect and respond to brute-force attacks by monitoring login logs, identifying repeated failures and alerting the security team.
+
+## **Q.29) Where are Snort's alert logs usually stored on a Linux system?**
+
+### **Aim**
+
+To identify and display Snort alert logs on a Linux system.
+
+### **Introduction**
+
+Snort is an IDS/IPS tool that monitors network traffic and generates alerts when suspicious activity is detected.
+
+On many Linux installations, Snort alert logs are stored in:
+
+```
+/var/log/snort/
+```
+
+A common alert log filename is:
+
+```
+/var/log/snort/alert
+```
+
+The exact location depends on the Snort configuration.
+
+### **Step 1: Check Snort Log Directory**
+
+```
+ls -l /var/log/snort/
+```
+
+### **Step 2: Display Alert Logs**
+
+```
+sudo cat /var/log/snort/alert
+```
+
+### **Step 3: Display the Last 10 Alerts**
+
+```
+sudo tail -n 10 /var/log/snort/alert
+```
+
+### **Step 4: Monitor Alerts in Real Time**
+
+```
+sudo tail -f /var/log/snort/alert
+```
+
+This displays new alerts as they are written to the file.
+
+### **Step 5: Search for Specific Alerts**
+
+```
+sudo grep -i "ICMP" /var/log/snort/alert
+```
+
+This searches for alerts containing the word `ICMP`.
+
+### **Step 6: Check Log Location in Configuration**
+
+```
+sudo grep -n "log" /etc/snort/snort.conf
+```
+
+### **Example Alert**
+
+```
+[**] [1:1000001:1] ICMP Traffic Detected [**]
+```
+
+This is an illustrative alert showing that Snort detected ICMP traffic matching a rule.
+
+### **Result**
+
+Snort alert logs were located and displayed using Linux commands. These logs help administrators investigate suspicious network activities.
+
+## **Q.30) Write a case study on how real-time monitoring in SIEM detected and stopped a ransomware attack.**
+
+### **Aim**
+
+To understand how real-time SIEM monitoring helps detect and respond to ransomware attacks.
+
+### **Introduction**
+
+Ransomware is a type of malware that encrypts files and demands money to restore access.
+
+SIEM collects and analyzes security logs in real time. It helps security teams identify suspicious activities and respond quickly.
+
+### **Case Study: Ransomware Attack in an Organization**
+
+*This is an illustrative case study showing a possible SIEM response scenario.*
+
+### **1. Situation**
+
+An organization has multiple computers connected to a central network. Attackers introduce ransomware through a malicious email attachment.
+
+The ransomware starts behaving suspiciously by accessing and modifying many files.
+
+### **2. Log Collection**
+
+The SIEM system collects logs from:
+
+- Windows computers.
+- Antivirus software.
+- Firewalls.
+- IDS/IPS.
+- File servers.
+
+### **3. Suspicious Activity Detection**
+
+SIEM identifies unusual activities such as:
+
+- Large numbers of files being modified.
+- Repeated file access.
+- Suspicious program execution.
+- Unexpected network connections.
+- Unusual system activity.
+
+### **4. Correlation and Alert Generation**
+
+SIEM connects different security events and identifies a possible ransomware attack.
+
+It generates a high-priority alert for the security team.
+
+### **5. Incident Investigation**
+
+The security team investigates:
+
+- Which computer is affected.
+- Which user account is involved.
+- What suspicious process is running.
+- Whether other computers are affected.
+- Which files and systems are at risk.
+
+### **6. Response and Prevention**
+
+The security team takes immediate action:
+
+1. Disconnects the infected computer from the network.
+2. Blocks malicious network connections.
+3. Stops the suspicious process.
+4. Scans other systems for infection.
+5. Preserves logs for investigation.
+6. Restores affected files from clean backups.
+
+### **7. Recovery**
+
+After removing the ransomware, the organization restores data from backups, checks system security and monitors the network for further suspicious activity.
+
+### **Role of SIEM**
+
+- Monitors security events continuously.
+- Detects suspicious file activities.
+- Correlates events from different devices.
+- Generates real-time alerts.
+- Helps security teams respond quickly.
+
+### **Result**
+
+Real-time SIEM monitoring helps detect ransomware-related activities early, alert security teams and support actions to contain the attack and reduce damage.
+
+
+
+Completed
+
+**Set 6: Q.26–Q.30**
+
+
+
+**Progress: 30/50 questions completed.**
+
+Say **Next** for Set 7 (Q.31–Q.35).
